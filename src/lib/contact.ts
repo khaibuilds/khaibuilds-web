@@ -5,28 +5,12 @@
 export const CONTACT_EMAIL = "hi@khaibuilds.com" as const;
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}` as const;
 
-export function inquiryMailto(kind: "general" | "website" | "android" | "domain" | "bugfix" | "javascript" | "maintenance", locale: "en" | "vi"): string {
-  const subjects = {
-    en: {
-      general: "KhaiBuilds — Web task inquiry",
-      bugfix: "KhaiBuilds — Website bug fix inquiry",
-      javascript: "KhaiBuilds — Small JavaScript tool inquiry",
-      maintenance: "KhaiBuilds — Static site maintenance inquiry",
-      website: "KhaiBuilds — Simple personal website inquiry",
-      android: "KhaiBuilds — Small Android utility inquiry",
-      domain: "KhaiBuilds — Domain inquiry"
-    },
-    vi: {
-      general: "KhaiBuilds — Yêu cầu công việc web",
-      bugfix: "KhaiBuilds — Yêu cầu sửa lỗi website",
-      javascript: "KhaiBuilds — Yêu cầu tiện ích JavaScript nhỏ",
-      maintenance: "KhaiBuilds — Yêu cầu bảo trì website tĩnh",
-      website: "KhaiBuilds — Yêu cầu website cá nhân",
-      android: "KhaiBuilds — Yêu cầu tiện ích Android nhỏ",
-      domain: "KhaiBuilds — Trao đổi tên miền"
-    }
-  } as const;
-  return `${CONTACT_MAILTO}?subject=${encodeURIComponent(subjects[locale][kind])}`;
+export function inquiryMailto(topic: string, locale: "en" | "vi"): string {
+  const subject = "KhaiBuilds — " + topic;
+  const draft = locale === "vi"
+    ? "Chào Khải,\n\nViệc tôi cần hỗ trợ là …\nKết quả mong muốn …\nĐường dẫn công khai hoặc ví dụ …\nThời hạn dự kiến …"
+    : "Hi Khai,\n\nI need help with …\nExpected result …\nPublic link or example …\nPreferred timing …";
+  return `${CONTACT_MAILTO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(draft)}`;
 }
 
 /** Generates an editable email draft for a specific domain opportunity. */

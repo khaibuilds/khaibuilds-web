@@ -9,7 +9,7 @@ const site = "https://khaibuilds.com";
 const routes = [
   "", "services", "projects", "domains", "about", "collaborate", "contact",
   "services/website-bug-fixes", "services/javascript-tools",
-  "services/static-site-maintenance", "services/personal-websites", "services/android-apps"
+  "services/static-site-maintenance", "services/personal-websites", "services/website-qa"
 ];
 const drafts = ["privacy", "terms"];
 const languages = ["", "vi/"];
@@ -79,8 +79,25 @@ for (const prefix of languages) {
       assert(/rel="[^"]*noopener[^"]*"/.test(a[0]) && /rel="[^"]*noreferrer[^"]*"/.test(a[0]),
         "Unsafe external new-tab link: " + path);
     }
-    assert(!html.includes("github.com/9x9vn/link-9x9") && !html.includes("github.com/9x9vn/9x9-tools"),
-      "Private source link leaked: " + path);
+    assert(html.includes('property="og:url" content="' + url + '"'), "Inconsistent social URL " + path);
+    assert(html.includes('property="og:image" content="' + site + '/mekong.webp"'), "Missing image " + path);
+    assert(html.includes('hreflang="x-default" href="' + site + '/' + (route ? route + '/' : '') + '"'), "Wrong default locale " + path);
+    assert.equal((html.match(/<footer\b/g) || []).length, 1, "Expected a single footer " + path);
+    assert(!/<form\b|portfolio-(pending|empty)|Android|Google Play/i.test(html), "Retired content " + path);
+    for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const target = new URL(m[1],site);
+      if (target.protocol === "mailto:") assert.equal(target.pathname,"hi@khaibuilds.com");
+      else if (target.origin !== site) assert.equal(target.href,"https://github.com/khaibuilds");
+      else assert(existsSync(fileFor(target.pathname)), "Missing file " + m[1]);
+    }
+    for (const link of ["services","projects","about","contact","domains"]) {
+      const header = html.split("</header>")[0];
+      assert(header.includes('href="/' + prefix + link + '/"'), "Missing primary link " + link);
+    }
+    if (route.startsWith("services/")) {
+      assert(html.includes('class="scope"') && html.includes('mailto:hi@khaibuilds.com?subject='), "Missing service detail " + path);
+      assert(html.includes(prefix ? "Thường bao gồm" : "Typically included"));
+    }
   }
 }
 
@@ -91,6 +108,12 @@ for (const prefix of languages) {
   }
 }
 
+for (const prefix of languages) {
+  const legacy = prefix + "services/android-apps/index.html";
+  const redirect = read(join(dist,legacy));
+  assert(redirect.includes('content="0;url=/' + prefix + 'services/"') && redirect.includes('content="noindex"'));
+  expectedPages.add(legacy);
+}
 const pages = allFiles(dist).filter(file => file.endsWith("/index.html"))
   .map(file => relative(dist, file).replaceAll("\\", "/"));
 assert.deepEqual(pages.sort(), [...expectedPages].sort(), "Unexpected HTML routes");
@@ -109,43 +132,43 @@ for (const prefix of languages) {
   const home = read(join(dist, prefix + "index.html"));
   const work = read(join(dist, prefix + "projects/index.html"));
   const contact = read(join(dist, prefix + "contact/index.html"));
-  assert.equal((home.match(/class="card portfolio-card"/g) || []).length, 3, "Home portfolio count: " + prefix);
-  assert.equal((work.match(/class="card portfolio-card"/g) || []).length, 3, "Work portfolio count: " + prefix);
-  // G6: published Work entries must offer specific, bilingual implementation evidence.
-  assert.equal((work.match(/class="project-proof"/g) || []).length, 3,
-    "Missing implementation evidence in Work portfolio: " + prefix);
-  assert(work.includes(prefix ? "Điểm triển khai nổi bật" : "Implementation highlights"),
-    "Missing localized implementation evidence heading: " + prefix);
-  const about = read(join(dist, prefix + "about/index.html"));
-  assert(about.includes(prefix ? "Portfolio giới thiệu các sản phẩm web tự phát triển" : "My portfolio features self-developed web projects"),
-    "About positioning does not reflect deployed self-developed work: " + prefix);
-  assert(!about.includes("work in progress or practice"), "Outdated portfolio claim: " + prefix);
-  const serviceHub = read(join(dist, prefix + "services/index.html"));
-  for (const index of ["S1", "S2"]) {
-    assert(serviceHub.includes('class="card-number">' + index + '</span>'),
-      "Selective service numbering overlaps core services: " + prefix + index);
+  const hub = read(join(dist,prefix + "services/index.html"));
+  const about = read(join(dist,prefix + "about/index.html"));
+  assert(about.includes("Khai Bui") && about.includes("UTC+7"));
+  assert(home.includes(prefix ? "Tôi sửa website." : "I fix websites."));
+  assert(home.includes('href="/' + prefix + 'projects/"') && home.includes('data-viewport="wide"'));
+  assert(work.includes('id="source-list"') && work.includes('id="clean-list"') && work.includes('data-size="narrow"'));
+  assert(!home.includes('id="process-title"'));
+  assert.equal((hub.match(/class="step"/g) || []).length, 3);
+  assert(hub.indexOf('id="services-title"') < hub.indexOf('id="process-title"'));
+  assert(hub.indexOf('id="process-title"') < hub.indexOf('id="end-title"'));
+  for (const html of [hub,home]) {
+    const cards = html.split('class="services"')[1]?.split("</section>")[0];
+    assert.equal((cards?.match(/class="service"/g)||[]).length,4);
+    for (const slug of ["website-bug-fixes","javascript-tools","static-site-maintenance","website-qa"]) {
+      assert(cards.includes('href="/' + prefix + 'services/' + slug + '/"'));
+    }
   }
-  const personalSite = read(join(dist, prefix + "services/personal-websites/index.html"));
-  assert(personalSite.includes(prefix ? "Thiết kế giao diện tùy biến" : "Custom visual design without an agreed reference"),
-    "Personal-site scope must exclude unbounded visual design: " + prefix);
-  assert(contact.includes("data-copy-email=") && contact.includes("mailto:hi@khaibuilds.com"),
-    "Missing contact actions: " + prefix);
-  assert(home.includes("mailto:hi@khaibuilds.com?subject="), "Missing scoped CTA: " + prefix);
-  assert(!/<form\b/.test(contact), "Unexpected personal-data form: " + prefix);
-  const domainsPage = read(join(dist, prefix + "domains/index.html"));
-  assert(/\.collaboration-name\[[^\]]+\]:before\{/.test(domainsPage),
-    "Missing collaboration domain indicator style: " + prefix);
+  assert(hub.includes('class="other"'));
+  const personal = read(join(dist,prefix + "services/personal-websites/index.html"));
+  assert(personal.includes(prefix ? "Thiết kế giao diện tùy biến" : "Custom visual design without an agreed reference"));
+  assert(contact.includes("data-copy-email=") && contact.includes("mailto:hi@khaibuilds.com"));
+  assert(home.includes("mailto:hi@khaibuilds.com?subject="));
   for (const legalRoute of drafts) {
-    const legalHtml = read(join(dist, prefix + legalRoute + "/index.html"));
-    assert(!legalHtml.includes("· draft") && !legalHtml.includes("· bản nháp"),
-      "Draft marker still present on finalized legal page: " + prefix + legalRoute);
+    const html = read(join(dist, prefix + legalRoute + "/index.html"));
+    assert(!html.includes("· draft") && !html.includes("· bản nháp"));
   }
 }
-const cssBundle = allFiles(dist).filter(file => file.endsWith(".css")).map(read).join("\n");
-assert(/\.card-link\{[^}]*min-height:40px/.test(cssBundle) && cssBundle.includes(".mobile-sublink"),
-  "Missing UI/UX CSS regression markers in CSS bundle");
-const langJS = read(join(dist, "lang.js"));
-assert(langJS.includes("navigator.clipboard.writeText") && langJS.includes("localStorage") && langJS.includes("sessionStorage"),
-  "Language and clipboard controls missing");
-console.log("G5/G6/G7/G8 static QA PASS: " + pages.length + " pages, " + entries.length +
-  " indexable routes, EN/VI SEO, all local links, no orphan routes, mobile nav hierarchy, finalized legal notices, accessibility landmarks, privacy and security checks.");
+const fallback = read(join(dist,"404.html"));
+for (const marker of ["Page not found","Không tìm thấy trang","noindex,follow",'href="/vi/"','href="/"']) assert(fallback.includes(marker));
+assert(read(join(dist,"robots.txt")).includes("Allow: /") && !read(join(dist,"robots.txt")).includes("Disallow: /"));
+for (const file of allFiles(dist).filter(path => !/\.(webp|woff2)$/.test(path))) {
+  const text = read(file).normalize("NFKC").replace(/&#(?:215|x0*d7);|&times;|%C3%97/gi,"×");
+  assert(!/9\s*[x×✕]\s*9/i.test(text), "Unrelated identity in public output " + file);
+}
+const css = allFiles(dist).filter(file=>file.endsWith(".css")).map(read).join("\n");
+assert(!css.includes("data:font"), "Font would be blocked by the site policy");
+assert(css.includes(".mobile-sublink") && css.includes("min-height:44px"));
+const langJS = read(join(dist,"lang.js"));
+for (const marker of ["navigator.clipboard.writeText","localStorage","sessionStorage","aria-pressed","source-list"]) assert(langJS.includes(marker));
+console.log("PASS · " + (pages.length - 2) + " bilingual pages, 2 redirects, 404, " + entries.length + " indexable URLs, navigation, identity, assets and contact.");

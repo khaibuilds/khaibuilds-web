@@ -4,11 +4,11 @@
 
 ## Source and provenance
 
-- This is a new KhaiBuilds repository with a clean initial commit, created independently of the private 9×9 code repositories.
-- The current website source is an exact **32-file snapshot** imported without its previous `.git` history, pull requests, tags or branches.
+- This is a new KhaiBuilds repository with a clean initial commit, created independently of the previous private repositories.
+- The initial website source was an exact **32-file snapshot** imported without its previous `.git` history, pull requests, tags or branches.
 - Imported source tree SHA (before this candidate's release-gate CI update): `b4023dbd16c67d49bc93853b0cad27bf2e6dfc78`.
 - The original private archive is retained separately. **Never transfer/fork/merge Git histories from it.**
-- The Owner approved publishing only the vendored verifier `.github/foundation/verify.mjs` from 9×9 Foundation. The upstream Foundation repository remains Private. See `.github/foundation/README.md` for provenance and scope.
+- The Owner approved publishing only the vendored verifier `.github/foundation/verify.mjs` from its upstream project. The upstream Foundation repository remains Private. See `.github/foundation/README.md` for provenance and scope.
 
 ## Author identity gate
 

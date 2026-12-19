@@ -38,6 +38,9 @@
   /** @type {HTMLDetailsElement | null} */
   const mobileNav = document.querySelector("details.mobile-nav");
   if (mobileNav) {
+    document.addEventListener("focusin", (event) => {
+      if (event.target instanceof Node && !mobileNav.contains(event.target)) mobileNav.open = false;
+    });
     document.addEventListener("pointerdown", (event) => {
       if (mobileNav.open && event.target instanceof Node && !mobileNav.contains(event.target)) {
         mobileNav.open = false;
@@ -51,7 +54,57 @@
     });
   }
 
+  document.querySelectorAll(".landscape").forEach((frame) => {
+    frame.querySelector(".devices")?.removeAttribute("hidden");
+    const choices = frame.querySelectorAll("button[data-size]");
+    choices.forEach((choice) => {
+      choice.addEventListener("click", () => {
+        frame.setAttribute("data-viewport", choice.getAttribute("data-size") || "wide");
+        choices.forEach((item) => item.setAttribute("aria-pressed", String(item === choice)));
+      });
+    });
+  });
+
+  const cleaner = document.getElementById("cleaner");
+  if (cleaner) {
+    const source = document.getElementById("source-list");
+    const result = document.getElementById("clean-list");
+    const copy = document.getElementById("copy-list");
+    const status = document.getElementById("list-status");
+    const vi = currentLang === "vi";
+    if (source instanceof HTMLTextAreaElement && result instanceof HTMLTextAreaElement &&
+        copy instanceof HTMLButtonElement && status) {
+      const refresh = () => {
+        const items = source.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        const unique = [...new Set(items)];
+        result.value = unique.join("\n");
+        copy.disabled = !unique.length;
+        status.textContent = vi ? unique.length + " dòng sau khi lọc" : unique.length + (unique.length === 1 ? " unique line" : " unique lines");
+      };
+      source.addEventListener("input", refresh);
+      cleaner.querySelector("#reset-list")?.addEventListener("click", () => {
+        source.value = source.defaultValue;
+        refresh();
+        source.focus();
+      });
+      copy.addEventListener("click", async () => {
+        const value = result.value;
+        try {
+          await navigator.clipboard.writeText(value);
+          if (result.value === value) status.textContent = vi ? "Đã chép kết quả." : "Result copied.";
+        } catch {
+          result.focus();
+          result.select();
+          status.textContent = vi ? "Hãy sao chép phần đã chọn." : "Copy the selected text manually.";
+        }
+      });
+      refresh();
+      cleaner.hidden = false;
+    }
+  }
+
   document.querySelectorAll("[data-copy-email]").forEach((button) => {
+    button.removeAttribute("hidden");
     button.addEventListener("click", async () => {
       const status = button.closest(".contact-panel")?.querySelector("[data-copy-status]");
       // Literal is assembled in local JS so Cloudflare HTML email obfuscation cannot alter it.

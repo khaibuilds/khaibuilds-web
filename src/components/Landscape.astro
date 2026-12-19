@@ -1,0 +1,30 @@
+---
+import type { Locale } from "../lib/copy";
+interface Props { locale: Locale }
+const vi = Astro.props.locale === "vi";
+---
+<figure class="landscape" data-viewport="wide">
+  <div class="window">
+    <div class="toolbar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="location">{vi ? "Đồng bằng sông Cửu Long" : "Mekong Delta, Vietnam"}</span>
+      <div class="devices" role="group" aria-label={vi ? "Đổi khung xem" : "Preview size"} hidden>
+        <button type="button" data-size="wide" aria-pressed="true" title={vi ? "Máy tính" : "Desktop"} aria-label={vi ? "Máy tính" : "Desktop"}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        </button>
+        <button type="button" data-size="narrow" aria-pressed="false" title={vi ? "Điện thoại" : "Mobile"} aria-label={vi ? "Điện thoại" : "Mobile"}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        </button>
+      </div>
+    </div>
+    <img width="1536" height="1024" src="/mekong.webp" fetchpriority="high"
+      alt={vi ? "Minh họa chiếc xuồng giữa hai hàng dừa lúc hoàng hôn." : "Illustration of a sampan between palm-lined riverbanks at sunset."} />
+  </div>
+  <svg class="rays" width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">
+    <path d="M9 32 3 9m17 27L32 5m-1 38L52 31" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <svg class="cursor" width="88" height="96" viewBox="0 0 88 96" aria-hidden="true">
+    <path d="m14 12 6 68 16-16 14 25 16-9-14-25 24-4Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="5"/>
+    <path d="m10 6 6 68 16-16 14 25 16-9-14-25 24-4Z" fill="#ff622d" stroke="currentColor" stroke-linejoin="round" stroke-width="4"/>
+  </svg>
+</figure>

@@ -1,55 +1,32 @@
-# KhaiBuilds — Portfolio Website
+# KhaiBuilds
 
-A responsive, bilingual (English/Vietnamese) **self-developed** portfolio built with Astro and TypeScript.
+Khai Bui’s independent freelance website, built with Astro and TypeScript. The site covers website repairs, browser tools, static site updates and web QA. English is at [khaibuilds.com](https://khaibuilds.com/) and Vietnamese at [khaibuilds.com/vi/](https://khaibuilds.com/vi/).
 
-**Live demo:** https://khaibuilds.com/  
-**Public source:** https://github.com/khaibuilds/khaibuilds-web  
-**Technical case study:** [Problem, implementation, verification and limitations](docs/khaibuilds-web-case-study.md)
+## Explore the site
 
-This is **not a paid client project**. The repository demonstrates source organization and repeatable checks, not unverified client outcomes.
+The [interactive examples](https://khaibuilds.com/projects/) demonstrate a list cleaner and a responsive illustration. Both run locally in the browser. The examples use sample data and make no client claims.
 
-## What it demonstrates
+- `src/lib/copy.ts` and `src/data/services.ts` contain the English and Vietnamese pages and service scope.
+- `src/components/Examples.astro` and `Landscape.astro` render the examples. `public/lang.js` adds the interactions.
+- `src/data/domains.ts` holds the separately curated domain listings.
+- [Implementation notes](docs/khaibuilds-web-case-study.md) explain the choices and checks.
 
-- English at `/` and Vietnamese at `/vi/`.
-- Static responsive pages with separated routes, layouts and content.
-- Explicit attribution of showcased projects as self-developed.
-- Technical SEO basics, static QA, and protected external links.
-- GitHub Actions, reproducible dependency installation and a SHA-pinned 9×9 Foundation verifier.
+## Run locally
 
-## Run and verify locally
-
-**Stack:** Astro · TypeScript · CSS · GitHub Actions · Cloudflare Pages  
-**Requirement:** Node.js 22.12 or newer.
+Use Node.js 22.23.4 as pinned in `.node-version`.
 
 ```sh
 npm ci
 npm run check
 npm run build
-node scripts/g5-qa.mjs
+npm test
 npm run dev
 ```
 
-`npm run build` writes the static site to `dist/`. Run `g5-qa.mjs` **after** building; it validates generated output.
+`npm test` inspects the generated `dist/` directory. CI additionally checks dependency advisories, Git attribution, source cleanliness, the static output allowlist and domain inquiries. Approval and verification of a production release are separate steps.
 
-## Where to look
+## Attribution
 
-- `src/pages/` — English and Vietnamese routes.
-- `src/layouts/`, `src/styles/` — shared layout and styling.
-- `src/data/projects.ts` — verified portfolio attribution and deliberately public links.
-- `.github/workflows/ci.yml` — dependency, source, build and static QA checks.
-- `.github/foundation/` — pinned static-site verification.
-- `scripts/g5-qa.mjs` — static build-output QA.
-- `docs/khaibuilds-web-case-study.md` — reproducible evidence and trade-offs.
-- `docs/g5-project-evidence.md` — public-safe showcase attribution.
+The river scene is an AI-generated illustration. Manrope is served locally under the [SIL Open Font License](public/manrope-license.txt). Third-party components keep their own licenses. No repository-wide open-source license is granted.
 
-## Quality and release boundaries
-
-CI indicates whether the source and generated pages satisfy the configured checks. It does **not** prove production deployment, cross-device browser QA, uptime or complete accessibility compliance.
-
-The showcased 9×9 products are **self-developed**, not paid commissions. Their private source remains private. Changes to `main` and production release require separate approval and post-release verification.
-
-## Contact and reuse
-
-**Contact:** hi@khaibuilds.com
-
-No open-source license is granted for this repository unless one is explicitly published. Third-party dependencies retain their own license terms.
+Contact [hi@khaibuilds.com](mailto:hi@khaibuilds.com).

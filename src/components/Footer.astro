@@ -1,0 +1,18 @@
+---
+import { content, pageHref, type Locale } from "../lib/copy";
+import { CONTACT_MAILTO, CONTACT_EMAIL } from "../lib/contact";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = content[locale];
+---
+<footer>
+  <div class="container footer-inner">
+    <span>© {new Date().getFullYear()} KhaiBuilds</span>
+    <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
+    <nav aria-label={locale === "vi" ? "Liên kết khác" : "More links"}>
+      <a href="https://github.com/khaibuilds" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+      <a href={pageHref("privacy",locale)}>{t.privacy}</a>
+      <a href={pageHref("terms",locale)}>{t.terms}</a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,37 @@
+---
+import { content, pageHref, type Locale, type Section } from "../lib/copy";
+import { getPublicServices, serviceHref } from "../data/services";
+import Icon from "./Icon.astro";
+interface Props { locale: Locale; section?: Section; serviceSlug?: string; enHref: string; viHref: string }
+const { locale, section, serviceSlug, enHref, viHref } = Astro.props;
+const t = content[locale];
+const publicServices = getPublicServices();
+const menuKeys = ["services", "projects", "about", "domains"] as const;
+const isService = Boolean(serviceSlug);
+---
+<header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href={pageHref("home",locale)} aria-label="KhaiBuilds">
+        <img src="/favicon.svg" width="36" height="36" alt="" /><span>KhaiBuilds</span>
+      </a>
+      <nav class="desktop-nav" aria-label={locale==="vi"?"Điều hướng chính":"Primary navigation"}>
+        {menuKeys.map((key)=><a href={pageHref(key,locale)} aria-current={section===key ? (isService ? "true" : "page") : undefined}>{t.nav[key]}</a>)}
+      </nav>
+      <div class="header-actions">
+        <nav class="lang-links" aria-label={t.language}>
+          <a href={enHref} lang="en" data-language-switch="en" aria-current={locale==="en"?"page":undefined}>EN</a>
+          <span aria-hidden="true">/</span>
+          <a href={viHref} lang="vi" data-language-switch="vi" aria-current={locale==="vi"?"page":undefined}>VI</a>
+        </nav>
+        <a class="action-button" href={pageHref("contact",locale)}>{t.contact}<Icon name="outward" /></a>
+        <details class="mobile-nav">
+          <summary aria-label="Menu"><span aria-hidden="true"><svg height="24" width="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></span></summary>
+          <nav class="mobile-links" aria-label={locale==="vi"?"Menu di động":"Mobile navigation"}>
+            {menuKeys.map((key)=><a href={pageHref(key,locale)} aria-current={section===key && !isService ? "page" : (key==="services" && isService) ? "true" : undefined}>{t.nav[key]}</a>)}
+            {publicServices.map((item,i)=><a class:list={["mobile-sublink",i===0&&"mobile-sublink-first"]} href={serviceHref(item.slug,locale)} aria-current={serviceSlug===item.slug?"page":undefined}>{item.locales[locale].cardTitle}</a>)}
+            <a class="mobile-contact" href={pageHref("contact",locale)} aria-current={section==="contact"?"page":undefined}>{t.contact} ↗</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+</header>

@@ -32,11 +32,10 @@ type Page = {
 };
 type Dictionary = {
   nav: { services:string; projects:string; domains:string; about:string };
-  contact: string; preview: string;
+  contact: string;
   privacy: string; terms: string; language: string;
-  langHint: string; stay: string; change: string;
-  explore: string; seeWork: string; viewDetails: string;
-  whatWeDo: string; approach: string; scopeTitle: string;
+  stay: string;
+  approach: string; scopeTitle: string;
   exclusionsTitle: string; inquire: string; backToServices: string;
   steps: { title:string; detail:string }[];
   pages: Record<Section,Page>;
@@ -44,56 +43,231 @@ type Dictionary = {
 
 export const content: Record<Locale,Dictionary> = {
   en: {
-    nav: { services:"Services", projects:"Work", domains:"Domains", about:"About" },
-    contact:"Contact", preview:"Preview site · Service details under review",
-    privacy:"Privacy",terms:"Terms",language:"Language",
-    langHint:"Vietnamese available",stay:"Keep English",change:"Switch to Vietnamese",
-    explore:"Explore services",seeWork:"View selected work",viewDetails:"Learn more",
-    whatWeDo:"Core web services",
-    approach:"How service projects work",
-    scopeTitle:"Typically included",exclusionsTitle:"Outside the basic scope",
-    inquire:"Send an inquiry",backToServices:"View all services",
-    steps:[
-      {title:"Describe the task",detail:"Share what is wrong or needed and the expected result."},
-      {title:"Agree on the scope",detail:"Agree on changes, delivery, price and revision limits before starting."},
-      {title:"Implement and verify",detail:"Make the agreed change, test it and hand it over with clear notes."}
+    nav: {
+      services: "Services",
+      projects: "Examples",
+      domains: "Domains",
+      about: "About me"
+    },
+    contact: "Contact",
+    privacy: "Privacy",
+    terms: "Terms",
+    language: "Language",
+    stay: "Keep English",
+    approach: "How we’ll work together",
+    scopeTitle: "Typically included",
+    exclusionsTitle: "Outside the basic scope",
+    inquire: "Email me about this",
+    backToServices: "View all services",
+    steps: [
+      {
+        title: "Show me the problem",
+        detail: "Send a public link or a screenshot, what happened and what you expected."
+      },
+      {
+        title: "Agree on the work",
+        detail: "We choose the pages, browsers and checks that matter, then agree on a price, timeline and revisions."
+      },
+      {
+        title: "Check the result",
+        detail: "I send the changes or findings, explain what I tested and give you the steps to check for yourself."
+      }
     ],
-    pages:{
-      home:{"eyebrow":"Independent Web Builder","title":"Practical web fixes. Lightweight tools. Clear delivery.","description":"KhaiBuilds helps with specific HTML, CSS and JavaScript issues, small browser-based tools, and maintenance for static websites. Each task is scoped, tested and handed over clearly.","label":"Explore web services","paragraphs":[]},
-      services:{"eyebrow":"Services","title":"Focused web services for specific tasks.","description":"Bug fixes, small JavaScript tools and static-site updates with clearly agreed requirements and handover. Small personal websites and Android utilities are considered selectively.","label":"Choose a service","paragraphs":[]},
-      projects:{"eyebrow":"Portfolio","title":"Selected self-developed work.","description":"Three independently developed projects showing browser utilities, a bilingual static website and a focused web product.","label":"Published project examples","paragraphs":["These are self-developed projects, not paid client commissions or customer testimonials. Project links let you explore the work.","Deployed means a public deployment has been checked, not that every feature was independently tested. Source links are shown only when a repository is public."]},
-      domains:{"eyebrow":"Domains","title":"Explore domain opportunities.","description":"Selected domain names available for collaboration, leasing or transfer discussions. Terms are agreed separately.","label":"Domain opportunities","paragraphs":[]},
-      about:{"eyebrow":"About KhaiBuilds","title":"Independent work. Defined scope. Clear handover.","description":"KhaiBuilds is an independent web-building portfolio focused on practical, manageable tasks and self-developed digital tools.","label":"How I work","paragraphs":["I focus on specific web fixes, small JavaScript utilities and static website maintenance, with simple personal sites and Android utilities considered selectively.","My portfolio features self-developed web projects demonstrating practical implementation and deployment. They are not paid client commissions. For new work, scope, testing and handover are agreed before starting."]},
-      collaborate:{"eyebrow":"Collaboration","title":"Discuss a focused collaboration.","description":"Have a specific digital project or domain partnership proposal?","label":"Open to proposals","paragraphs":["KhaiBuilds considers defined digital tasks and separate domain partnership discussions, without an open-ended commitment to develop every idea.","Send a short outline by email. Responsibilities, deliverables and commercial terms require a separate agreement."]},
-      contact:{"eyebrow":"Contact","title":"Tell me about your web task.","description":"Email KhaiBuilds about a specific web fix, small browser tool or static-site update. Simple personal sites, small Android utilities and domain proposals are considered separately.","label":"Start with the essentials","paragraphs":["Send a page or repository link (if shareable), what is wrong or needed, the expected result and any deadline. Please do not send passwords or sensitive personal information."]},
-      privacy:{"eyebrow":"Privacy","title":"How information is handled.","description":"This static website has no contact forms, accounts, payments or marketing analytics.","label":"Website and email","paragraphs":["If you email hi@khaibuilds.com, your email address and message are handled by the email providers involved so the inquiry can be read and answered.","Hosting providers may process technical connection data. The website stores a selected language preference in your browser and may remember when a language suggestion is dismissed. For privacy questions or requests, email hi@khaibuilds.com."]},
-      terms:{"eyebrow":"Terms","title":"Terms of use.","description":"The information on this website is for discussion and does not create a binding offer.","label":"Services and domains","paragraphs":["Any website or Android project requires separate agreement on scope, price, delivery, ownership and support.","Domain availability can change. Any transfer, lease or partnership requires separate verification and agreement. These website terms do not replace an individual written contract."]}
+    pages: {
+      home: {
+        eyebrow: "Independent web developer",
+        title: "I fix websites. I build tools.",
+        description: "I’m Khai Bui, a freelance developer in Vietnam. I can repair a mobile menu, turn a spreadsheet into a browser calculator or test your site before launch.",
+        label: "What I can help with",
+        paragraphs: []
+      },
+      services: {
+        eyebrow: "Services",
+        title: "What needs work?",
+        description: "Choose the task closest to yours. Each service describes what I’ll deliver, what to send and how we’ll check the result.",
+        label: "Web services",
+        paragraphs: []
+      },
+      projects: {
+        eyebrow: "Live examples",
+        title: "Try the tools yourself.",
+        description: "These are interactive examples I made for this site. You can test them with the sample data or try your own list.",
+        label: "Two ways to test my work",
+        paragraphs: []
+      },
+      domains: {
+        eyebrow: "Domains",
+        title: "Explore domain opportunities.",
+        description: "Selected domain names available for collaboration, leasing or transfer discussions. Terms are agreed separately.",
+        label: "Domain opportunities",
+        paragraphs: []
+      },
+      about: {
+        eyebrow: "About KhaiBuilds",
+        title: "Hi, I’m Khai Bui.",
+        description: "I’m an independent web developer based in Vietnam (UTC+7). KhaiBuilds is where I share my work and take on freelance projects.",
+        label: "How I approach a task",
+        paragraphs: [
+          "If a menu won’t open on a phone, I start with the page, device and exact steps that trigger it. Then I fix the cause and check the menu on the other screen sizes we agreed on.",
+          "For a new tool, I start with a sample input and the result you need. We agree on what should happen with missing or unusual values before I write the interface.",
+          "I use AI to help with parts of development and documentation. I review the code, test the result and take responsibility for what I deliver."
+        ]
+      },
+      collaborate: {
+        eyebrow: "Collaboration",
+        title: "Working on a project together?",
+        description: "Tell me what you’re building, who it’s for and which part you’d like me to handle.",
+        label: "What to include",
+        paragraphs: [
+          "A short description, the current stage and the decision you need are enough to start. For a domain inquiry, include the name and intended use.",
+          "We’ll agree on responsibilities, deadlines and terms in writing before starting."
+        ]
+      },
+      contact: {
+        eyebrow: "Contact",
+        title: "Tell me what you need.",
+        description: "Send me a link or a screenshot and describe what you’d like to change. I work by email from Vietnam (UTC+7).",
+        label: "A useful first message",
+        paragraphs: [
+          "For a bug, include your device, browser and the steps that show the problem. For a tool, send a sample input and the result you expect.",
+          "Share only public links or examples with private details removed. Keep passwords and access keys out of email."
+        ]
+      },
+      privacy: {
+        eyebrow: "Privacy",
+        title: "How information is handled.",
+        description: "This static website has no contact forms, accounts, payments or marketing analytics.",
+        label: "Website and email",
+        paragraphs: [
+          "If you email hi@khaibuilds.com, your email address and message are handled by the email providers involved so the inquiry can be read and answered.",
+          "Hosting providers may process technical connection data. The website stores a selected language preference in your browser and may remember when a language suggestion is dismissed. For privacy questions or requests, email hi@khaibuilds.com.",
+          "The list example runs in this tab. It does not send your text to a server or save it in site storage."
+        ]
+      },
+      terms: {
+        eyebrow: "Terms",
+        title: "Terms of use.",
+        description: "The information on this website is for discussion and does not create a binding offer.",
+        label: "Services and domains",
+        paragraphs: [
+          "We agree separately on the scope, price, delivery, ownership and support for each project.",
+          "Domain availability can change. Any transfer, lease or partnership requires separate verification and agreement. These website terms do not replace an individual written contract."
+        ]
+      }
     }
   },
-  vi:{
-    nav:{services:"Dịch vụ",projects:"Dự án",domains:"Tên miền",about:"Giới thiệu"},
-    contact:"Liên hệ",preview:"Bản xem trước · Đang hoàn thiện dịch vụ",
-    privacy:"Quyền riêng tư",terms:"Điều khoản",language:"Ngôn ngữ",
-    langHint:"Có phiên bản tiếng Anh",stay:"Giữ tiếng Việt",change:"Chuyển sang English",
-    explore:"Xem dịch vụ",seeWork:"Xem dự án tiêu biểu",viewDetails:"Chi tiết",
-    whatWeDo:"Dịch vụ web chính",approach:"Quy trình triển khai dịch vụ",
-    scopeTitle:"Thường bao gồm",exclusionsTitle:"Chưa bao gồm",
-    inquire:"Gửi yêu cầu",backToServices:"Xem tất cả dịch vụ",
-    steps:[
-      {title:"Mô tả công việc",detail:"Nêu lỗi hoặc yêu cầu và kết quả mong muốn."},
-      {title:"Thống nhất phạm vi",detail:"Chốt thay đổi, cách bàn giao, chi phí và số vòng sửa trước khi làm."},
-      {title:"Thực hiện và kiểm chứng",detail:"Sửa hoặc xây dựng, kiểm tra và bàn giao kèm ghi chú rõ ràng."}
+  vi: {
+    nav: {
+      services: "Dịch vụ",
+      projects: "Ví dụ",
+      domains: "Tên miền",
+      about: "Giới thiệu"
+    },
+    contact: "Liên hệ",
+    privacy: "Quyền riêng tư",
+    terms: "Điều khoản",
+    language: "Ngôn ngữ",
+    stay: "Giữ tiếng Việt",
+    approach: "Cách tôi làm việc với bạn",
+    scopeTitle: "Thường bao gồm",
+    exclusionsTitle: "Chưa bao gồm",
+    inquire: "Trao đổi qua email",
+    backToServices: "Xem tất cả dịch vụ",
+    steps: [
+      {
+        title: "Mô tả vấn đề",
+        detail: "Gửi đường dẫn công khai hoặc ảnh chụp, kèm kết quả hiện tại và điều bạn mong muốn."
+      },
+      {
+        title: "Thống nhất công việc",
+        detail: "Hai bên chọn trang, trình duyệt và tiêu chí cần kiểm tra, sau đó chốt chi phí, thời hạn và số lần chỉnh sửa."
+      },
+      {
+        title: "Kiểm tra kết quả",
+        detail: "Tôi gửi bản sửa hoặc báo cáo, ghi rõ những gì đã kiểm tra và hướng dẫn bạn tự kiểm tra lại."
+      }
     ],
-    pages:{
-      home:{"eyebrow":"Người phát triển web độc lập","title":"Sửa lỗi web. Công cụ gọn. Bàn giao rõ ràng.","description":"KhaiBuilds tập trung sửa lỗi HTML, CSS, JavaScript cụ thể, xây dựng tiện ích nhỏ chạy trên trình duyệt và cập nhật, bảo trì website tĩnh. Mỗi công việc có phạm vi, kiểm thử và bàn giao rõ ràng.","label":"Dịch vụ web","paragraphs":[]},
-      services:{"eyebrow":"Dịch vụ","title":"Dịch vụ web tập trung vào công việc cụ thể.","description":"Sửa lỗi web, tiện ích JavaScript nhỏ và bảo trì website tĩnh, với yêu cầu và bàn giao rõ ràng. Website cá nhân và tiện ích Android được xem xét có chọn lọc.","label":"Chọn dịch vụ","paragraphs":[]},
-      projects:{"eyebrow":"Portfolio","title":"Sản phẩm tự phát triển tiêu biểu.","description":"Ba dự án tự phát triển minh họa tiện ích trình duyệt, website tĩnh song ngữ và sản phẩm web có phạm vi rõ.","label":"Các dự án đã triển khai","paragraphs":["Đây là các dự án tự phát triển, không phải dự án khách hàng trả phí hoặc lời chứng thực của khách hàng. Có thể xem sản phẩm qua liên kết công khai.","Đã triển khai nghĩa là có bằng chứng phát hành công khai, không đồng nghĩa mọi chức năng đều được kiểm thử độc lập. Chỉ liên kết mã nguồn khi repo đã công khai."]},
-      domains:{"eyebrow":"Tên miền","title":"Cơ hội từ tên miền.","description":"Tên miền ưu tiên hợp tác khai thác, cho thuê hoặc chuyển nhượng. Phương án thực hiện được trao đổi riêng.","label":"Danh mục cơ hội tên miền","paragraphs":[]},
-      about:{"eyebrow":"Giới thiệu","title":"Làm việc độc lập. Phạm vi rõ. Bàn giao minh bạch.","description":"KhaiBuilds là hồ sơ năng lực phát triển web độc lập, tập trung vào công việc thiết thực, vừa sức và các công cụ số tự phát triển.","label":"Cách tôi làm việc","paragraphs":["Tôi tập trung sửa lỗi web, tiện ích JavaScript nhỏ và bảo trì website tĩnh; website cá nhân và tiện ích Android được xem xét có chọn lọc.","Portfolio giới thiệu các sản phẩm web tự phát triển đã triển khai, minh họa quá trình xây dựng và phát hành. Đây không phải dự án khách hàng trả phí. Với công việc mới, phạm vi, kiểm thử và bàn giao được thống nhất trước khi bắt đầu."]},
-      collaborate:{"eyebrow":"Hợp tác","title":"Trao đổi một đề xuất cụ thể.","description":"Bạn có công việc số rõ phạm vi hoặc đề xuất hợp tác về tên miền?","label":"Đề xuất hợp tác","paragraphs":["KhaiBuilds xem xét công việc số đã xác định phạm vi và những cơ hội hợp tác tên miền riêng biệt; không cam kết nhận mọi ý tưởng chưa rõ yêu cầu.","Hãy gửi mô tả ngắn qua email. Trách nhiệm, kết quả bàn giao và điều kiện thương mại cần được thỏa thuận riêng."]},
-      contact:{"eyebrow":"Liên hệ","title":"Chia sẻ công việc web bạn cần hỗ trợ.","description":"Gửi email về lỗi web cụ thể, tiện ích trình duyệt hoặc cập nhật website tĩnh. Website cá nhân, tiện ích Android nhỏ và đề xuất tên miền được xem xét riêng.","label":"Chia sẻ nhu cầu của bạn","paragraphs":["Gửi liên kết trang hoặc kho mã (nếu có thể chia sẻ), mô tả lỗi hoặc yêu cầu, kết quả mong muốn và thời hạn nếu có. Không gửi mật khẩu hoặc thông tin nhạy cảm."]},
-      privacy:{"eyebrow":"Quyền riêng tư","title":"Thông tin được xử lý như thế nào?","description":"Website tĩnh này không có biểu mẫu liên hệ, tài khoản, thanh toán hay công cụ phân tích tiếp thị.","label":"Website và email","paragraphs":["Nếu bạn gửi thư đến hi@khaibuilds.com, địa chỉ và nội dung thư sẽ được các nhà cung cấp email liên quan xử lý để tiếp nhận và phản hồi yêu cầu.","Nhà cung cấp hạ tầng có thể xử lý dữ liệu kết nối kỹ thuật. Website có thể lưu lựa chọn ngôn ngữ và trạng thái đóng gợi ý ngôn ngữ trong trình duyệt. Mọi câu hỏi hoặc yêu cầu về dữ liệu có thể gửi đến hi@khaibuilds.com."]},
-      terms:{"eyebrow":"Điều khoản","title":"Điều khoản sử dụng.","description":"Thông tin trên website nhằm giới thiệu và trao đổi, chưa phải đề nghị giao kết có hiệu lực.","label":"Dịch vụ và tên miền","paragraphs":["Các dự án website hoặc Android cần thỏa thuận riêng về phạm vi, chi phí, bàn giao, quyền sở hữu và hỗ trợ.","Tình trạng tên miền có thể thay đổi. Việc chuyển nhượng, cho thuê hoặc hợp tác cần xác minh và thỏa thuận riêng. Điều khoản trên website không thay thế hợp đồng cụ thể."]}
+    pages: {
+      home: {
+        eyebrow: "Lập trình viên web độc lập",
+        title: "Tôi sửa website. Tôi làm công cụ.",
+        description: "Tôi là Khải, lập trình viên tự do tại Việt Nam. Tôi có thể sửa menu trên điện thoại, làm công cụ tính toán hoặc kiểm thử website trước khi ra mắt.",
+        label: "Tôi có thể giúp gì?",
+        paragraphs: []
+      },
+      services: {
+        eyebrow: "Dịch vụ",
+        title: "Bạn cần hỗ trợ việc gì?",
+        description: "Chọn công việc gần nhất với nhu cầu của bạn để xem cần chuẩn bị gì, bạn sẽ nhận được gì và cách kiểm tra kết quả.",
+        label: "Dịch vụ web",
+        paragraphs: []
+      },
+      projects: {
+        eyebrow: "Ví dụ tương tác",
+        title: "Bạn có thể thử ngay.",
+        description: "Tôi làm các ví dụ này để minh họa cách một tiện ích hoạt động. Bạn có thể dùng dữ liệu mẫu hoặc thử với danh sách của mình.",
+        label: "Hai ví dụ để bạn tự kiểm tra",
+        paragraphs: []
+      },
+      domains: {
+        eyebrow: "Tên miền",
+        title: "Cơ hội từ tên miền.",
+        description: "Tên miền ưu tiên hợp tác khai thác, cho thuê hoặc chuyển nhượng. Phương án thực hiện được trao đổi riêng.",
+        label: "Danh mục cơ hội tên miền",
+        paragraphs: []
+      },
+      about: {
+        eyebrow: "Về KhaiBuilds",
+        title: "Chào bạn, tôi là Khải.",
+        description: "Tôi làm web độc lập tại Việt Nam (UTC+7) với tên Khai Bui. KhaiBuilds là nơi tôi giới thiệu công việc và nhận dự án.",
+        label: "Cách tôi giải quyết vấn đề",
+        paragraphs: [
+          "Khi một menu không mở được trên điện thoại, tôi bắt đầu từ đường dẫn, thiết bị và các bước gây lỗi. Sau khi sửa, tôi kiểm tra lại trên những kích thước màn hình hai bên đã chọn.",
+          "Khi làm tiện ích, tôi bắt đầu bằng một ví dụ về dữ liệu đầu vào và kết quả bạn cần. Hai bên thống nhất cách xử lý dữ liệu bị thiếu hoặc khác thường trước khi làm giao diện.",
+          "Tôi dùng AI hỗ trợ một số khâu viết mã và tài liệu. Tôi trực tiếp rà soát mã, kiểm thử và chịu trách nhiệm về kết quả bàn giao."
+        ]
+      },
+      collaborate: {
+        eyebrow: "Hợp tác",
+        title: "Bạn có đề xuất hợp tác?",
+        description: "Hãy giới thiệu dự án, người sử dụng và phần việc bạn muốn tôi đảm nhận.",
+        label: "Thông tin cần trao đổi",
+        paragraphs: [
+          "Bạn chỉ cần mô tả ngắn về ý tưởng, tiến độ và việc cần quyết định. Với đề xuất về tên miền, hãy nêu tên miền và mục đích sử dụng.",
+          "Hai bên sẽ thống nhất bằng văn bản về trách nhiệm, thời hạn và điều kiện hợp tác trước khi bắt đầu."
+        ]
+      },
+      contact: {
+        eyebrow: "Liên hệ",
+        title: "Bạn cần tôi hỗ trợ gì?",
+        description: "Hãy gửi đường dẫn hoặc ảnh chụp và mô tả điều bạn muốn thay đổi. Tôi trao đổi qua email theo giờ Việt Nam (UTC+7).",
+        label: "Nội dung thư đầu tiên",
+        paragraphs: [
+          "Nếu cần sửa lỗi, hãy ghi thiết bị, trình duyệt và các bước gây lỗi. Nếu cần làm công cụ, hãy gửi dữ liệu mẫu và kết quả mong muốn.",
+          "Chỉ gửi liên kết công khai hoặc ví dụ đã ẩn thông tin riêng tư. Đừng gửi mật khẩu hay khóa truy cập qua email."
+        ]
+      },
+      privacy: {
+        eyebrow: "Quyền riêng tư",
+        title: "Thông tin được xử lý như thế nào?",
+        description: "Website tĩnh này không có biểu mẫu liên hệ, tài khoản, thanh toán hay công cụ phân tích tiếp thị.",
+        label: "Website và email",
+        paragraphs: [
+          "Nếu bạn gửi thư đến hi@khaibuilds.com, địa chỉ và nội dung thư sẽ được các nhà cung cấp email liên quan xử lý để tiếp nhận và phản hồi yêu cầu.",
+          "Nhà cung cấp hạ tầng có thể xử lý dữ liệu kết nối kỹ thuật. Website có thể lưu lựa chọn ngôn ngữ và trạng thái đóng gợi ý ngôn ngữ trong trình duyệt. Mọi câu hỏi hoặc yêu cầu về dữ liệu có thể gửi đến hi@khaibuilds.com.",
+          "Ví dụ lọc danh sách chạy ngay trong thẻ trình duyệt. Website không gửi nội dung nhập lên máy chủ hay lưu vào bộ nhớ của trang."
+        ]
+      },
+      terms: {
+        eyebrow: "Điều khoản",
+        title: "Điều khoản sử dụng.",
+        description: "Thông tin trên website nhằm giới thiệu và trao đổi, chưa phải đề nghị giao kết có hiệu lực.",
+        label: "Dịch vụ và tên miền",
+        paragraphs: [
+          "Hai bên thỏa thuận riêng về phạm vi, chi phí, thời hạn, quyền sở hữu và hỗ trợ cho từng công việc.",
+          "Tình trạng tên miền có thể thay đổi. Việc chuyển nhượng, cho thuê hoặc hợp tác cần xác minh và thỏa thuận riêng. Điều khoản trên website không thay thế hợp đồng cụ thể."
+        ]
+      }
     }
   }
 };
