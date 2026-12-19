@@ -6,8 +6,8 @@ The goal is to explain a service in two languages and let visitors try a small e
 
 - Astro generates a static page per route. Each language switch preserves the page, with English as the default. An optional suggestion uses the browser language without forcing a redirect.
 - Service pages describe the deliverable and exclusions. Domain inquiries have a separate catalogue. The retired mobile app paths forward to the matching service catalogue.
-- Each example runs inside the page. The list cleaner writes text into a read-only field. The responsive preview changes the picture frame without loading another asset.
-- Navigation and email links work without JavaScript. The copy button, example controls and language suggestion appear only when their scripts are available.
+- Each example runs inside the page. The list cleaner writes text into a read-only field. The mobile example switches the CSS flex wrapping of the skill list and updates the highlighted line of code.
+- Navigation, email links and the CSS comparison work without JavaScript. The copy button, line cleaner and language suggestion appear only when their scripts are available.
 - The contact links open an editable draft in the visitor’s mail application. The site has no submission endpoint.
 
 ## Checks

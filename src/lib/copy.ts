@@ -77,7 +77,7 @@ export const content: Record<Locale,Dictionary> = {
       home: {
         eyebrow: "Independent web developer",
         title: "I fix websites. I build tools.",
-        description: "I’m Khai Bui, a freelance developer in Vietnam. I can repair a mobile menu, turn a spreadsheet into a browser calculator or test your site before launch.",
+        description: "I’m Khai Bui, a freelance developer in Vietnam. I fix mobile layout issues, build browser tools for repetitive tasks and test websites before launch.",
         label: "What I can help with",
         paragraphs: []
       },
@@ -90,8 +90,8 @@ export const content: Record<Locale,Dictionary> = {
       },
       projects: {
         eyebrow: "Live examples",
-        title: "Try the tools yourself.",
-        description: "These are interactive examples I made for this site. You can test them with the sample data or try your own list.",
+        title: "Try a tool and a layout fix.",
+        description: "I built these two examples for KhaiBuilds. Clean up a list in your browser, then compare a mobile layout before and after a CSS fix.",
         label: "Two ways to test my work",
         paragraphs: []
       },
@@ -191,7 +191,7 @@ export const content: Record<Locale,Dictionary> = {
       home: {
         eyebrow: "Lập trình viên web độc lập",
         title: "Tôi sửa website. Tôi làm công cụ.",
-        description: "Tôi là Khải, lập trình viên tự do tại Việt Nam. Tôi có thể sửa menu trên điện thoại, làm công cụ tính toán hoặc kiểm thử website trước khi ra mắt.",
+        description: "Tôi là Khải, lập trình viên tự do tại Việt Nam. Tôi sửa lỗi hiển thị trên điện thoại, làm công cụ chạy trong trình duyệt và kiểm thử website trước khi ra mắt.",
         label: "Tôi có thể giúp gì?",
         paragraphs: []
       },
@@ -205,7 +205,7 @@ export const content: Record<Locale,Dictionary> = {
       projects: {
         eyebrow: "Ví dụ tương tác",
         title: "Bạn có thể thử ngay.",
-        description: "Tôi làm các ví dụ này để minh họa cách một tiện ích hoạt động. Bạn có thể dùng dữ liệu mẫu hoặc thử với danh sách của mình.",
+        description: "Tôi làm hai ví dụ này cho KhaiBuilds. Bạn có thể thử lọc dòng trùng trong một danh sách rồi so sánh giao diện điện thoại trước và sau khi sửa CSS.",
         label: "Hai ví dụ để bạn tự kiểm tra",
         paragraphs: []
       },

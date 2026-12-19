@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../lib/copy";
-import Landscape from "./Landscape.astro";
+import LayoutDemo from "./LayoutDemo.astro";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const vi = locale === "vi";
@@ -25,9 +25,9 @@ const sample = vi ? "Cà phê\nTrà sen\nCà phê\n\nNước dừa" : "Coffee\nL
 </section>
 <section class="example split" aria-labelledby="preview-title">
   <div>
-    <h2 id="preview-title">{vi ? "Một ảnh, hai khung hình" : "One image, two layouts"}</h2>
-    <p>{vi ? "Thử đổi giữa biểu tượng máy tính và điện thoại. Khung hẹp cắt bớt hai bên ảnh, giữ chiếc xuồng ở giữa mà không làm méo hình." : "Use the desktop and phone buttons to switch views. The narrow frame crops the riverbanks while keeping the boat in view without stretching it."}</p>
-    <noscript>{vi ? "Bật JavaScript để chuyển khung hình." : "Enable JavaScript to switch views."}</noscript>
+    <h2 id="preview-title">{vi ? "Sửa lỗi mất chữ trên điện thoại" : "Fixing clipped text on mobile"}</h2>
+    <p>{vi ? "Chọn “Trước khi sửa”. Các nhãn kỹ năng nằm trên một hàng nên những nhãn ở cuối bị cắt mất." : "Choose “Before”. The skills sit on a single line, so the last labels get cut off."}</p>
+    <p>{vi ? "Chọn “Sau khi sửa”. Tôi đổi " : "Choose “After”. I changed "}<code lang="en">flex-wrap</code>{vi ? " từ " : " from "}<code lang="en">nowrap</code>{vi ? " sang " : " to "}<code lang="en">wrap</code>{vi ? " để các nhãn tự xuống dòng khi thiếu chỗ. Cả bốn kỹ năng đều đọc được." : " so the labels move to the next line when space runs out. All four skills stay readable."}</p>
   </div>
-  <Landscape locale={locale} />
+  <LayoutDemo locale={locale} />
 </section>

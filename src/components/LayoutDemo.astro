@@ -1,0 +1,226 @@
+---
+import type { Locale } from "../lib/copy";
+interface Props { locale: Locale }
+const vi = Astro.props.locale === "vi";
+const labels = vi ? {
+  title: "Ví dụ sửa lỗi hiển thị trên điện thoại",
+  before: "Trước khi sửa", after: "Sau khi sửa",
+  problem: "Kỹ năng bị cắt", solved: "Hiện đủ kỹ năng",
+  job: "Lập trình viên web", skills: "Kỹ năng"
+} : {
+  title: "Mobile layout fix example",
+  before: "Before", after: "After",
+  problem: "Skills cut off", solved: "All skills visible",
+  job: "Web developer", skills: "Skills"
+};
+---
+<figure class="fix-demo" aria-label={labels.title}>
+  <div class="workbench">
+    <div class="bar">
+      <div class="filename" aria-hidden="true">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span>profile.css</span>
+      </div>
+      <fieldset class="modes">
+        <legend class="sr-only">{labels.title}</legend>
+        <label>
+          <input type="radio" name="layout-demo" value="before"/>
+          <span>{labels.before}</span>
+        </label>
+        <label>
+          <input type="radio" name="layout-demo" value="after" checked/>
+          <span>{labels.after}</span>
+        </label>
+      </fieldset>
+    </div>
+    <div class="workspace">
+      <div class="editor-pane">
+        <code lang="en" dir="ltr">
+          <span><b>.skills</b> {"{"}</span>
+          <span>&nbsp; display: <em>flex</em>;</span>
+          <span>&nbsp; gap: <em>8px</em>;</span>
+          <span class="highlight">&nbsp; flex-wrap: <em class="before">nowrap</em><em class="after">wrap</em>;</span>
+          <span>{"}"}</span>
+        </code>
+        <div class="result">
+          <span class="before">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6.8v6m0 4v.1"/></svg>
+            {labels.problem}
+          </span>
+          <span class="after">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>
+            {labels.solved}
+          </span>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="cover" aria-hidden="true">
+            <svg viewBox="0 0 240 94" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="lines" width="15" height="15" patternUnits="userSpaceOnUse">
+                  <path d="M15 0H0V15" stroke="#146351" stroke-opacity=".27" fill="none"/>
+                </pattern>
+              </defs>
+              <rect width="240" height="94" fill="#a9e6c8"/>
+              <rect width="240" height="94" fill="url(#lines)"/>
+              <path d="M-29 94 49 16l49 49 15-15 53 53H-29" fill="#13735b"/>
+              <path d="m-18 8 76 86h-76" fill="#174739"/>
+              <circle cx="194" cy="84" r="57" fill="#ff783e"/>
+              <path d="m170 46-14 14 14 14m37-28 14 14-14 14m-13-37-11 46" fill="none" stroke="#152e28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="profile">
+            <img src="/favicon.svg" alt="" width="58" height="58"/>
+            <strong>Khai Bui</strong>
+            <span>{labels.job}</span>
+            <ul class="skills" aria-label={labels.skills}>
+              {["HTML","CSS","JavaScript","QA"].map(skill => <li>{skill}</li>)}
+            </ul>
+          </div>
+          <span class="home-line" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  /* Both selectors control the real layout and its matching code sample. */
+  .fix-demo {
+    container-type:inline-size;
+    width:100%;
+    min-width:0;
+    isolation:isolate;
+    --dark:#102e27;
+  }
+  .workbench {
+    position:relative;
+    margin:2cqw 0 5.5cqw;
+    color:#f8faf1;
+    background:var(--dark);
+    border-radius:4cqw;
+    box-shadow:0 2.4cqw 6cqw -2.5cqw #10382950;
+  }
+  .bar,.filename,.lights,.modes,.result > span { display:flex; align-items:center }
+  .bar {
+    justify-content:space-between;
+    gap:1.6cqw;
+    padding:2.1cqw 3.1cqw 2.1cqw 4.2cqw;
+    background:#1b493e;
+    border-radius:4cqw 4cqw 0 0;
+    border-bottom:1px solid #477064;
+  }
+  .filename { gap:3cqw; font:500 2.75cqw/1.3 ui-monospace,"Courier New",monospace; color:#effaf4 }
+  .lights { gap:1.18cqw }
+  .lights i { width:2cqw; height:2cqw; background:#ff8255; border-radius:100% }
+  .lights i:nth-child(2) { background:#ffd07b }
+  .lights i:nth-child(3) { background:#84dab4 }
+  .modes {
+    margin:0; min-width:0; padding:3px;
+    border:1px solid #65887d; border-radius:12px;
+    background:#102e27;
+  }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  .modes label { position:relative; flex:1 1 auto; cursor:pointer }
+  .modes input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer }
+  .modes label span {
+    display:flex; align-items:center; justify-content:center;
+    min-width:44px; min-height:44px; border-radius:8px;
+    padding:5px clamp(9px,2.65cqw,18px);
+    font-size:clamp(.77rem,2.65cqw,.93rem); font-weight:750; line-height:1.3;
+    text-align:center;
+  }
+  .modes input:hover + span { background:#31594e }
+  .modes input:checked + span { color:#102e27; background:#b1edcc }
+  .modes input[value="before"]:checked + span { background:#ffd1b8 }
+  .modes input:focus-visible + span { outline:3px solid #ffbb62; outline-offset:3px }
+  .workspace {
+    position:relative;
+    min-height:54.5cqw;
+    border-radius:0 0 4cqw 4cqw;
+    background:radial-gradient(#50837177 .8px,transparent 1px) right top / 2.5cqw 2.5cqw;
+  }
+  .editor-pane {
+    width:57%; min-height:54.5cqw; display:flex; flex-direction:column;
+    justify-content:space-between; padding:6.3cqw 0 5.8cqw 4.2cqw;
+    background:linear-gradient(90deg, var(--dark) 83%, transparent);
+    border-bottom-left-radius:4cqw;
+  }
+  code {
+    display:block;
+    font:500 3.08cqw/1.95 ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    color:#e1f1e9; letter-spacing:-.025em; white-space:nowrap;
+  }
+  code > span { display:block }
+  code b { color:#fac27f; font-weight:600 }
+  code em { font-style:normal; color:#98e5c1 }
+  .highlight {
+    margin-left:-1.6cqw; width:fit-content;
+    padding:0 1.6cqw 0 1.15cqw;
+    border-left:.45cqw solid #82e5ad;
+    background:#285846;
+    border-radius:0 .9cqw .9cqw 0;
+  }
+  .result { font-weight:700; font-size:clamp(.69rem,2.95cqw,1.02rem); color:#a4edc7 }
+  .result > span { gap:1.5cqw }
+  .result svg { width:1.34em; height:1.34em; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; fill:none; flex-shrink:0 }
+  .phone {
+    position:absolute; top:3.5cqw; right:4cqw; width:40.5cqw;
+    padding:1.25cqw; background:#0c211e;
+    border:.4cqw solid #73988c;
+    border-radius:5.2cqw;
+    box-shadow:0 2cqw 4cqw -.7cqw #07161150;
+  }
+  .screen { position:relative; overflow:hidden; height:53cqw; border-radius:3.7cqw; background:#fffefa }
+  .cover { height:15.8cqw }
+  .cover svg { display:block; width:100%; height:100% }
+  .cover::after,.home-line { position:absolute; content:""; left:50%; transform:translateX(-50%); background:#0c211e; border-radius:99px }
+  .cover::after { top:1.35cqw; width:10cqw; height:2.5cqw }
+  .home-line { bottom:1.45cqw; width:11cqw; height:.8cqw }
+  .profile { position:relative; margin:-6.6cqw 0 0; padding:0 3cqw }
+  .profile img { display:block; width:11cqw; height:11cqw; border:.7cqw solid #fffefa; border-radius:3cqw }
+  .profile strong { display:block; margin-top:1.1cqw; color:var(--ink); font-size:4cqw; letter-spacing:-.035em; line-height:1.26; font-weight:800 }
+  .profile > span { display:block; margin-top:.35cqw; font-size:2.65cqw; font-weight:600; line-height:1.4; color:#496159 }
+  .skills { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:2.2cqw 0 0; overflow:hidden }
+  .skills li {
+    color:#194737; background:#dbf2e6;
+    padding:.95cqw 2.25cqw; border-radius:1.3cqw;
+    font-size:2.55cqw; font-weight:800; line-height:1.34;
+    flex:none; white-space:nowrap;
+  }
+  .skills li:nth-child(2) { background:#e1e9fe; color:#304576 }
+  .skills li:nth-child(3) { background:#ffebba; color:#553c0b }
+  .skills li:nth-child(4) { background:#fce0d4; color:#773717 }
+  .fix-demo .before { display:none }
+  .fix-demo:has([value="before"]:checked) .skills { flex-wrap:nowrap }
+  .fix-demo:has([value="before"]:checked) .after { display:none }
+  .fix-demo:has([value="before"]:checked) .before { display:inline-flex; color:#ffbf9e }
+  .fix-demo:has([value="before"]:checked) .highlight { background:#563d33; border-color:#ff9d78 }
+  @container (max-width:425px) {
+    .filename { font-size:.78rem }
+    .lights { display:none }
+    .bar { flex-wrap:wrap }
+    .workspace,.editor-pane { min-height:59cqw }
+    .phone { right:2.9cqw; width:43.5cqw }
+    .screen { height:57cqw }
+    .profile { padding:0 2.4cqw }
+    .profile strong { font-size:4.65cqw }
+    .profile > span { font-size:3.35cqw }
+    .skills li { font-size:3.2cqw; padding:1cqw 1.3cqw }
+    .result { font-size:max(.75rem,3.5cqw) }
+    code { font-size:3.7cqw; line-height:1.86 }
+  }
+  @container (max-width:340px) {
+    .bar { padding:7px 8px; justify-content:center }
+    .filename { display:none }
+    .modes { width:100% }
+  }
+  @supports not selector(:has(*)) {
+    .modes { display:none }
+  }
+  @media (forced-colors:active) {
+    .modes input:checked + span { border:2px solid Highlight }
+    .modes input:focus-visible + span { outline-color:Highlight }
+  }
+</style>

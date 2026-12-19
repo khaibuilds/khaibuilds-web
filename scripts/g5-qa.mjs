@@ -80,7 +80,7 @@ for (const prefix of languages) {
         "Unsafe external new-tab link: " + path);
     }
     assert(html.includes('property="og:url" content="' + url + '"'), "Inconsistent social URL " + path);
-    assert(html.includes('property="og:image" content="' + site + '/mekong.webp"'), "Missing image " + path);
+    assert(html.includes('property="og:image" content="' + site + '/khai-builds-' + lang + '.png"'), "Missing image " + path);
     assert(html.includes('hreflang="x-default" href="' + site + '/' + (route ? route + '/' : '') + '"'), "Wrong default locale " + path);
     assert.equal((html.match(/<footer\b/g) || []).length, 1, "Expected a single footer " + path);
     assert(!/<form\b|portfolio-(pending|empty)|Android|Google Play/i.test(html), "Retired content " + path);
@@ -136,8 +136,21 @@ for (const prefix of languages) {
   const about = read(join(dist,prefix + "about/index.html"));
   assert(about.includes("Khai Bui") && about.includes("UTC+7"));
   assert(home.includes(prefix ? "Tôi sửa website." : "I fix websites."));
-  assert(home.includes('href="/' + prefix + 'projects/"') && home.includes('data-viewport="wide"'));
-  assert(work.includes('id="source-list"') && work.includes('id="clean-list"') && work.includes('data-size="narrow"'));
+  assert(home.includes('href="/' + prefix + 'projects/"'));
+  assert(work.includes('id="source-list"') && work.includes('id="clean-list"'));
+  const image = readFileSync(join(dist, prefix ? "khai-builds-vi.png" : "khai-builds-en.png"));
+  assert.equal(image.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
+  for (const html of [home, work]) {
+    const demo = html.split('class="fix-demo"')[1]?.split("</figure>")[0];
+    assert(demo, "Missing mobile layout example " + prefix);
+    assert.equal((demo.match(/name="layout-demo"/g) || []).length, 2);
+    assert(demo.includes('value="before"') && demo.includes('value="after" checked'));
+    assert(demo.includes("flex-wrap:") && demo.includes(">nowrap<") && demo.includes(">wrap<"));
+    for (const skill of ["HTML", "CSS", "JavaScript", "QA"]) {
+      assert(demo.includes(">" + skill + "</li>"), "Missing skill " + skill);
+    }
+  }
   assert(!home.includes('id="process-title"'));
   assert.equal((hub.match(/class="step"/g) || []).length, 3);
   assert(hub.indexOf('id="services-title"') < hub.indexOf('id="process-title"'));
@@ -162,13 +175,16 @@ for (const prefix of languages) {
 const fallback = read(join(dist,"404.html"));
 for (const marker of ["Page not found","Không tìm thấy trang","noindex,follow",'href="/vi/"','href="/"']) assert(fallback.includes(marker));
 assert(read(join(dist,"robots.txt")).includes("Allow: /") && !read(join(dist,"robots.txt")).includes("Disallow: /"));
-for (const file of allFiles(dist).filter(path => !/\.(webp|woff2)$/.test(path))) {
+for (const file of allFiles(dist).filter(path => !/\.(webp|png|woff2)$/.test(path))) {
   const text = read(file).normalize("NFKC").replace(/&#(?:215|x0*d7);|&times;|%C3%97/gi,"×");
   assert(!/9\s*[x×✕]\s*9/i.test(text), "Unrelated identity in public output " + file);
 }
 const css = allFiles(dist).filter(file=>file.endsWith(".css")).map(read).join("\n");
 assert(!css.includes("data:font"), "Font would be blocked by the site policy");
 assert(css.includes(".mobile-sublink") && css.includes("min-height:44px"));
+assert(/\.skills[^{]*\{[^}]*flex-wrap:wrap/.test(css), "Missing default wrapping for the example");
+assert(/:has\(\[value="?before"?\]:checked\)[^{]*\.skills[^{]*\{[^}]*flex-wrap:nowrap/.test(css),
+  "Missing CSS for the Before radio control");
 const langJS = read(join(dist,"lang.js"));
-for (const marker of ["navigator.clipboard.writeText","localStorage","sessionStorage","aria-pressed","source-list"]) assert(langJS.includes(marker));
+for (const marker of ["navigator.clipboard.writeText","localStorage","sessionStorage","source-list","reset-list"]) assert(langJS.includes(marker));
 console.log("PASS · " + (pages.length - 2) + " bilingual pages, 2 redirects, 404, " + entries.length + " indexable URLs, navigation, identity, assets and contact.");

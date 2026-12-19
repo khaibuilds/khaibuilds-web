@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import Landscape from "../components/Landscape.astro";
+import LayoutDemo from "../components/LayoutDemo.astro";
 import Examples from "../components/Examples.astro";
 import Icon from "../components/Icon.astro";
 import DomainCatalog from "../components/DomainCatalog.astro";
@@ -48,10 +48,10 @@ const [intro, emphasis] = t.pages.home.title.split(". ");
   <meta property="og:site_name" content="KhaiBuilds" />
   <meta property="og:locale" content={vi ? "vi_VN" : "en_US"} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={new URL("/mekong.webp",Astro.site).href} />
-  <meta property="og:image:width" content="1536"/>
-  <meta property="og:image:height" content="1024"/>
-  <meta property="og:image:alt" content={vi ? "Minh họa hoàng hôn miền Tây" : "Illustration of sunset on the Mekong Delta"} />
+  <meta property="og:image" content={new URL(`/khai-builds-${locale}.png`,Astro.site).href} />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content={vi ? "Khai Bui – Sửa lỗi giao diện bằng CSS và làm công cụ web" : "Khai Bui – Fixing mobile layouts with CSS and building web tools"} />
   <meta name="twitter:card" content="summary_large_image"/>
   <title>{title}</title>
 </head>
@@ -76,7 +76,7 @@ const [intro, emphasis] = t.pages.home.title.split(". ");
             <a class="text-link" href={pageHref("projects",locale)}>{vi ? "Thử ví dụ" : "Try live examples"} <Icon name="arrow"/></a>
           </div>
         </div>
-        <Landscape {locale} />
+        <LayoutDemo {locale} />
       </section>
     ) : (
       <div class="inner">

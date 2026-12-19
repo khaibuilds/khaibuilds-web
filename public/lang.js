@@ -54,17 +54,6 @@
     });
   }
 
-  document.querySelectorAll(".landscape").forEach((frame) => {
-    frame.querySelector(".devices")?.removeAttribute("hidden");
-    const choices = frame.querySelectorAll("button[data-size]");
-    choices.forEach((choice) => {
-      choice.addEventListener("click", () => {
-        frame.setAttribute("data-viewport", choice.getAttribute("data-size") || "wide");
-        choices.forEach((item) => item.setAttribute("aria-pressed", String(item === choice)));
-      });
-    });
-  });
-
   const cleaner = document.getElementById("cleaner");
   if (cleaner) {
     const source = document.getElementById("source-list");

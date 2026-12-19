@@ -4,10 +4,10 @@ Khai Bui’s independent freelance website, built with Astro and TypeScript. The
 
 ## Explore the site
 
-The [interactive examples](https://khaibuilds.com/projects/) demonstrate a list cleaner and a responsive illustration. Both run locally in the browser. The examples use sample data and make no client claims.
+The [interactive examples](https://khaibuilds.com/projects/) demonstrate a list cleaner and a before-and-after fix for clipped text on mobile. Both run locally in the browser. The examples use sample data and make no client claims.
 
 - `src/lib/copy.ts` and `src/data/services.ts` contain the English and Vietnamese pages and service scope.
-- `src/components/Examples.astro` and `Landscape.astro` render the examples. `public/lang.js` adds the interactions.
+- `src/components/Examples.astro` and `LayoutDemo.astro` render the examples. CSS powers the layout comparison. The list cleaner uses `public/lang.js`.
 - `src/data/domains.ts` holds the separately curated domain listings.
 - [Implementation notes](docs/khaibuilds-web-case-study.md) explain the choices and checks.
 
@@ -27,6 +27,6 @@ npm run dev
 
 ## Attribution
 
-The river scene is an AI-generated illustration. Manrope is served locally under the [SIL Open Font License](public/manrope-license.txt). Third-party components keep their own licenses. No repository-wide open-source license is granted.
+The English and Vietnamese social cards show the profile example rendered on this site. Manrope is served locally under the [SIL Open Font License](public/manrope-license.txt). Third-party components keep their own licenses. No repository-wide open-source license is granted.
 
 Contact [hi@khaibuilds.com](mailto:hi@khaibuilds.com).
