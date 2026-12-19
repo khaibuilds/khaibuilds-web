@@ -9,7 +9,7 @@ import DomainCatalog from "../components/DomainCatalog.astro";
 import { content, pageHref, type Locale, type Section } from "../lib/copy";
 import { getCoreServices, getConditionalServices, getPublicService, serviceHref } from "../data/services";
 import { getPublicDomains } from "../data/domains";
-import { CONTACT_EMAIL, CONTACT_MAILTO, inquiryMailto } from "../lib/contact";
+import { CONTACT_EMAIL, CONTACT_MAILTO, inquiryMailto, domainRequest } from "../lib/contact";
 
 interface Props { locale: Locale; section: Section; serviceSlug?: string }
 const { locale, section, serviceSlug } = Astro.props;
@@ -25,8 +25,8 @@ const enHref = pathFor("en");
 const viHref = pathFor("vi");
 const canonical = new URL(pathFor(locale),Astro.site).href;
 const title = (home ? (vi ? "Khai Bui — Sửa website, tiện ích và kiểm thử" : "Khai Bui — Website fixes, browser tools & QA") : page.title) + " | KhaiBuilds";
-const topic = service?.locales[locale].cardTitle ?? (section === "domains" ? t.nav.domains : vi ? "Trao đổi công việc web" : "Web project inquiry");
-const contactAction = inquiryMailto(topic,locale);
+const topic = service?.locales[locale].cardTitle ?? (vi ? "Trao đổi công việc web" : "Web project inquiry");
+const contactAction = section === "domains" ? domainRequest(locale, "general") : inquiryMailto(topic,locale);
 const [intro, emphasis] = t.pages.home.title.split(". ");
 ---
 <!doctype html>

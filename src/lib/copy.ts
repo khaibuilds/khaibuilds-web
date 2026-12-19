@@ -97,9 +97,9 @@ export const content: Record<Locale,Dictionary> = {
       },
       domains: {
         eyebrow: "Domains",
-        title: "Explore domain opportunities.",
+        title: "Explore domain names.",
         description: "Selected domain names available for collaboration, leasing or transfer discussions. Terms are agreed separately.",
-        label: "Domain opportunities",
+        label: "Domain options",
         paragraphs: []
       },
       about: {

@@ -20,10 +20,11 @@ npm ci
 npm run check
 npm run build
 npm test
+npm run test:browser
 npm run dev
 ```
 
-`npm test` inspects the generated `dist/` directory. CI additionally checks dependency advisories, Git attribution, source cleanliness, the static output allowlist and domain inquiries. Approval and verification of a production release are separate steps.
+`npm test` inspects the generated `dist/` directory, including localized domain inquiries and deliberately broken copies in memory. `npm run test:browser` uses an installed Google Chrome or a Chromium executable specified by `CHROME_PATH`. It serves the local build through Playwright request interception and checks mobile layouts, font settings and paste behavior with sample data. CI runs both suites and checks dependency advisories, Git attribution, source cleanliness and the static output allowlist. Approval and verification of a production release are separate steps.
 
 ## Attribution
 

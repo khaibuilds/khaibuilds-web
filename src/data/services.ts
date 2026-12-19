@@ -298,7 +298,7 @@ export const services: ServiceRecord[] = [
         included: [
           "Website một trang hoặc bộ hồ sơ năng lực nhỏ",
           "Giao diện cho điện thoại và máy tính",
-          "Liên kết liên hệ và SEO cơ bản",
+          "Liên kết liên hệ và SEO cơ bản trên trang",
           "Kết nối tên miền và triển khai khi thỏa thuận",
           "Hướng dẫn bàn giao đơn giản"
         ],

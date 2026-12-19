@@ -6,9 +6,11 @@ The current examples at `/projects/` and `/vi/projects/` are made for this site.
 
 Enter two identical lines separated by a blank line. The result should contain one line. Surrounding spaces are trimmed. A different letter case should remain distinct. Reset restores the localized sample.
 
+Paste a list containing more than 20,000 Unicode code points. The entire input should stay editable, the warning should appear and the previous result should be cleared. Copy must stay disabled until the list is within the limit and contains at least one nonblank entry. Test pasting over a selection as well as replacing the whole list.
+
 ## Mobile layout fix
 
-On the home and examples pages, choose Before. The skill labels overflow a single row inside the phone. Choose After to see all four labels on two rows. The displayed CSS and the flex layout use the same radio selection. Test with arrow keys and touch, with and without JavaScript. Only the skill list should clip in the Before state. The page itself should never scroll sideways.
+On the home and examples pages, choose Before. The skill labels overflow a single row inside the phone. Choose After to see all four labels wrap onto as many rows as necessary. The displayed CSS and the flex layout use the same radio selection. Test with arrow keys and touch, with and without JavaScript. Only the skill list should clip in the Before state. The page itself should never scroll sideways.
 
 ## Publication boundary
 

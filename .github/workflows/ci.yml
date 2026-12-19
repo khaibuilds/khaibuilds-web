@@ -60,34 +60,7 @@ jobs:
           if-no-files-found: warn
           include-hidden-files: true
           retention-days: 7
-      - name: Verify owner-approved domains and enquiry routes in both languages
-        run: |
-          node --input-type=module <<'NODE'
-          import { readFileSync } from "node:fs";
-          import assert from "node:assert/strict";
-          const collaboration = ["x99.vn","buiduong.com","cayduong.com","phunghiep.com","datchinhrong.com","datchinhrong.vn"];
-          const acquisition = ["1368x.com","onymid.com","onymiq.com","onymai.com","trueonym.com","qkmatrix.com","chipletoptics.com","xpuoptics.com","awbiq.com","uldid.com","eblapi.com","dockturn.com","teurate.com","teusync.com","dockcycle.com","trailermetric.com"];
-          assert.equal(collaboration.length,6);
-          assert.equal(acquisition.length,16);
-          for (const prefix of ["","vi/"]) {
-            const html=readFileSync(`dist/${prefix}domains/index.html`,"utf8");
-            for(const domain of [...collaboration,...acquisition]) assert(html.includes(domain),`Missing ${domain} in ${prefix}domains`);
-            const collaborativeHtml = html.match(/class="collaboration-names"[^>]*>(.*?)<\/ul>/s)?.[1] || "";
-            const firstName = collaborativeHtml.match(/class="collaboration-name"[^>]*>\s*([^<]+)/)?.[1]?.trim();
-            assert.equal(firstName,"x99.vn","x99.vn must be the first collaboration domain");
-            assert.equal((html.match(/class="collaboration-name"/g)||[]).length,6,"Expected six name-only collaboration items");
-            const section=html.split('aria-labelledby="collaboration-title">')[1]?.split('</section>')[0] || "";
-            assert(!section.includes('class="collaboration-card"') && !section.includes('class="domain-status"'),"Collaboration must be names only");
-            assert(!section.includes('Chuyện đời thường') && !section.includes('Everyday people'),"Do not show inferred meanings in collaboration");
-            assert.equal((html.match(/class="sale-card"/g)||[]).length,16,"Expected 16 acquisition/lease cards");
-            assert(html.includes("mailto:hi@khaibuilds.com?subject="),"Domain-specific email CTA missing");
-            assert(html.includes('index,follow'),"Production domain page must be indexable");
-            assert(!html.includes('href="https://www.sedo.com'),"Unverified marketplace links must not be invented");
-          }
-          const en=readFileSync("dist/domains/index.html","utf8");
-          const vi=readFileSync("dist/vi/domains/index.html","utf8");
-          assert(en.includes("Collaboration opportunities") && en.includes("Domains available for lease or transfer"));
-          assert(vi.includes("Ưu tiên hợp tác khai thác") && vi.includes("Ưu tiên cho thuê hoặc chuyển nhượng"));
-          NODE
-      - name: Check bilingual routes, service scope, examples and public identity
+      - name: Check bilingual routes, domains, email drafts and public identity
         run: npm test
+      - name: Check mobile layout, large text and list input in Chrome
+        run: npm run test:browser

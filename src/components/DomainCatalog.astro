@@ -1,7 +1,7 @@
 ---
 import type { Locale } from "../lib/copy";
 import type { DomainListing } from "../data/domains";
-import { domainInquiryMailto } from "../lib/contact";
+import { domainRequest, leaseOrTransferMailto } from "../lib/contact";
 
 interface Props { locale: Locale; domains: DomainListing[] }
 const { locale, domains } = Astro.props;
@@ -11,7 +11,7 @@ const translations = {
   en: {
     collabIndex: "01 / Collaboration",
     collabTitle: "Collaboration opportunities",
-    collabAction: "Discuss collaboration",
+    collabAction: "Email a domain proposal",
     collabCount: "domain names",
     saleIndex: "02 / Lease & transfer",
     saleTitle: "Domains available for lease or transfer",
@@ -24,7 +24,7 @@ const translations = {
   vi: {
     collabIndex: "01 / Hợp tác",
     collabTitle: "Ưu tiên hợp tác khai thác",
-    collabAction: "Đề xuất hợp tác",
+    collabAction: "Soạn email hợp tác",
     collabCount: "tên miền",
     saleIndex: "02 / Cho thuê hoặc chuyển nhượng",
     saleTitle: "Ưu tiên cho thuê hoặc chuyển nhượng",
@@ -49,7 +49,7 @@ const t = translations[locale];
     <ul class="collaboration-names">
       {collaborative.map(item => <li class="collaboration-name">{item.domain}</li>)}
     </ul>
-    <a class="domain-action collaboration-inquiry" href={domainInquiryMailto("Collaboration", "collaboration", locale)}>
+    <a class="domain-action collaboration-inquiry" href={domainRequest(locale, "collaboration")}>
       {t.collabAction}<span aria-hidden="true">↗</span>
     </a>
   </section>}
@@ -70,7 +70,7 @@ const t = translations[locale];
           <h4>{item.domain}</h4>
           <p>{item.locale[locale].summary}</p>
         </div>
-        <a class="domain-action" href={domainInquiryMailto(item.domain, "leasing-or-transfer", locale)}
+        <a class="domain-action" href={leaseOrTransferMailto(item.domain, locale)}
            aria-label={`${t.saleAction}: ${item.domain}`}>
           {t.saleAction}<span aria-hidden="true">↗</span>
         </a>
@@ -105,7 +105,7 @@ const t = translations[locale];
   .sale-copy h4 { margin-bottom:5px;font-size:clamp(1.13rem,1.8vw,1.38rem); }
   .sale-copy>p:not(.domain-status) { margin:0; }
   .domain-disclaimer { border-top:1px solid var(--line-soft);padding-top:18px;color:var(--muted);font-size:.86rem;line-height:1.6;max-width:850px; }
-  @media(max-width:680px) {
+  @media(max-width:42.5em) {
     .domain-catalog { margin-top:24px; }
     .domain-group-heading { align-items:flex-start;flex-direction:column;gap:8px; }
     .collaboration-names,.sale-grid { grid-template-columns:1fr;gap:12px; }

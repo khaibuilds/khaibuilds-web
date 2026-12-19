@@ -4,6 +4,8 @@ import LayoutDemo from "./LayoutDemo.astro";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const vi = locale === "vi";
+const limit = 20_000;
+const maxText = limit.toLocaleString(vi ? "vi-VN" : "en-US");
 const sample = vi ? "Cà phê\nTrà sen\nCà phê\n\nNước dừa" : "Coffee\nLotus tea\nCoffee\n\nCoconut water";
 ---
 <section class="example" aria-labelledby="list-title">
@@ -11,8 +13,15 @@ const sample = vi ? "Cà phê\nTrà sen\nCà phê\n\nNước dừa" : "Coffee\nL
   <p>{vi ? "Mỗi dòng là một mục. Công cụ bỏ dòng trống và khoảng trắng hai đầu, giữ lần xuất hiện đầu tiên và phân biệt chữ hoa, chữ thường. Dữ liệu chỉ được xử lý trong thẻ này."
     : "Enter one item per line. This tool trims spaces, skips blank lines and keeps the first occurrence of each item. It respects case and runs entirely in this tab."}</p>
   <div id="cleaner" hidden>
+    <p id="list-limit">{vi ? `Tối đa ${maxText} ký tự mỗi lần lọc.` : `Up to ${maxText} characters per list.`}</p>
     <div class="editor">
-      <label>{vi ? "Danh sách gốc" : "Original list"}<textarea id="source-list" rows="5" maxlength="20000" autocomplete="off" spellcheck="false">{sample}</textarea></label>
+      <div>
+        <label for="source-list">{vi ? "Danh sách gốc" : "Original list"}</label>
+        <textarea id="source-list" rows="5" data-limit={limit} aria-describedby="list-limit" aria-errormessage="list-error" autocomplete="off" spellcheck="false">{sample}</textarea>
+        <div id="list-error" role="alert" hidden>{vi
+          ? `Danh sách vượt quá ${maxText} ký tự. Nội dung vẫn còn nguyên. Hãy chia nhỏ danh sách để lọc.`
+          : `This list exceeds ${maxText} characters. Your input is intact. Split it into smaller lists to continue.`}</div>
+      </div>
       <label>{vi ? "Kết quả" : "Clean list"}<textarea id="clean-list" rows="5" readonly spellcheck="false"></textarea></label>
     </div>
     <div class="actions">

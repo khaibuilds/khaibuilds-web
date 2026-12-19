@@ -60,11 +60,25 @@
     const result = document.getElementById("clean-list");
     const copy = document.getElementById("copy-list");
     const status = document.getElementById("list-status");
+    const error = document.getElementById("list-error");
     const vi = currentLang === "vi";
     if (source instanceof HTMLTextAreaElement && result instanceof HTMLTextAreaElement &&
-        copy instanceof HTMLButtonElement && status) {
+        copy instanceof HTMLButtonElement && status && error) {
+      // Native maxlength truncates pasted data before the input handler can inspect it.
+      const limit = Number(source.dataset.limit);
       const refresh = () => {
-        const items = source.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        const text = source.value;
+        // Count Unicode code points. Only expand strings near the boundary.
+        const tooLong = text.length > 2 * limit || (text.length > limit && [...text].length > limit);
+        error.hidden = !tooLong;
+        source.setAttribute("aria-invalid", String(tooLong));
+        if (tooLong) {
+          result.value = "";
+          copy.disabled = true;
+          status.textContent = "";
+          return;
+        }
+        const items = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
         const unique = [...new Set(items)];
         result.value = unique.join("\n");
         copy.disabled = !unique.length;
@@ -78,10 +92,12 @@
       });
       copy.addEventListener("click", async () => {
         const value = result.value;
+        if (!value || !error.hidden) return;
         try {
           await navigator.clipboard.writeText(value);
           if (result.value === value) status.textContent = vi ? "Đã chép kết quả." : "Result copied.";
         } catch {
+          if (result.value !== value) return;
           result.focus();
           result.select();
           status.textContent = vi ? "Hãy sao chép phần đã chọn." : "Copy the selected text manually.";
