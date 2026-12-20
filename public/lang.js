@@ -56,17 +56,20 @@
 
   const cleaner = document.getElementById("cleaner");
   if (cleaner) {
-    const source = document.getElementById("source-list");
+    const initialSource = document.getElementById("source-list");
     const result = document.getElementById("clean-list");
     const copy = document.getElementById("copy-list");
     const status = document.getElementById("list-status");
     const error = document.getElementById("list-error");
     const vi = currentLang === "vi";
-    if (source instanceof HTMLTextAreaElement && result instanceof HTMLTextAreaElement &&
+    if (initialSource instanceof HTMLTextAreaElement && result instanceof HTMLTextAreaElement &&
         copy instanceof HTMLButtonElement && status && error) {
+      let source = initialSource;
+      let revision = 0;
       // Native maxlength truncates pasted data before the input handler can inspect it.
       const limit = Number(source.dataset.limit);
       const refresh = () => {
+        revision++;
         const text = source.value;
         // Count Unicode code points. Only expand strings near the boundary.
         const tooLong = text.length > 2 * limit || (text.length > limit && [...text].length > limit);
@@ -84,20 +87,29 @@
         copy.disabled = !unique.length;
         status.textContent = vi ? unique.length + " dòng sau khi lọc" : unique.length + (unique.length === 1 ? " unique line" : " unique lines");
       };
-      source.addEventListener("input", refresh);
+      cleaner.addEventListener("input", event => {
+        if (event.target === source) refresh();
+      });
       cleaner.querySelector("#reset-list")?.addEventListener("click", () => {
-        source.value = source.defaultValue;
+        // Assigning .value alone lets native Undo replay old edits against the sample.
+        // A fresh editing host starts a new history without trapping Undo or Redo.
+        const fresh = source.cloneNode(true);
+        if (!(fresh instanceof HTMLTextAreaElement)) return;
+        fresh.value = fresh.defaultValue;
+        source.replaceWith(fresh);
+        source = fresh;
         refresh();
         source.focus();
       });
       copy.addEventListener("click", async () => {
         const value = result.value;
         if (!value || !error.hidden) return;
+        const copiedRevision = revision;
         try {
           await navigator.clipboard.writeText(value);
-          if (result.value === value) status.textContent = vi ? "Đã chép kết quả." : "Result copied.";
+          if (revision === copiedRevision) status.textContent = vi ? "Đã chép kết quả." : "Result copied.";
         } catch {
-          if (result.value !== value) return;
+          if (revision !== copiedRevision) return;
           result.focus();
           result.select();
           status.textContent = vi ? "Hãy sao chép phần đã chọn." : "Copy the selected text manually.";

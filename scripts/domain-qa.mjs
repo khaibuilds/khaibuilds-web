@@ -20,11 +20,14 @@ function one(root, selector) {
   return node;
 }
 
-/** @param {import("ultrahtml").Node} node @returns {string} */
-function text(node) {
-  if (node.type === TEXT_NODE) return node.value;
-  return node.type === ELEMENT_NODE ? node.children.map(text).join("") : "";
+/** @param {import("ultrahtml").Node} node @returns {string[]} */
+function textParts(node) {
+  if (node.type === TEXT_NODE) return [node.value.replace(/\s+/gu, " ").trim()].filter(Boolean);
+  return node.type === ELEMENT_NODE ? node.children.flatMap(textParts) : [];
 }
+
+/** @param {import("ultrahtml").Node} node */
+const text = node => textParts(node).join(" ");
 
 /** @param {import("ultrahtml").ElementNode} link */
 function mail(link) {
@@ -43,7 +46,8 @@ function check(html, vi) {
   assert(!html.includes("https://www.sedo.com"));
   const group = one(doc, 'section[aria-labelledby="collaboration-title"]');
   const sale = one(doc, 'section[aria-labelledby="acquisition-title"]');
-  assert.equal(text(one(group, "#collaboration-title")), vi ? "Ưu tiên hợp tác khai thác" : "Collaboration opportunities");
+  const title = vi ? "Ưu tiên hợp tác khai thác" : "Collaboration opportunities";
+  assert.equal(text(one(group, "#collaboration-title")), title);
   assert.equal(text(one(sale, "#acquisition-title")), vi ? "Ưu tiên cho thuê hoặc chuyển nhượng" : "Domains available for lease or transfer");
 
   // Require the actual group even if the template adds scoped attributes.
@@ -52,11 +56,18 @@ function check(html, vi) {
   assert.equal(all(names, "li").length, 6);
   assert.equal(all(group, "a").length, 1);
   assert.equal(all(group, ".collaboration-card").length + all(group, ".domain-status").length, 0, "Unexpected collaboration detail");
-  assert.doesNotMatch(text(group), /Everyday people|Chuyện đời thường/i);
+  // Account for every text node, including bare text and unclassed siblings.
+  // Checking only known descriptions or the six list items misses other copy.
+  assert.deepEqual(textParts(group), [
+    vi ? "01 / Hợp tác" : "01 / Collaboration", title,
+    vi ? "6 tên miền" : "6 domain names", ...collaboration,
+    vi ? "Soạn email hợp tác" : "Email a domain proposal", "↗"
+  ], "Unexpected collaboration text");
   const shared = mail(one(group, "a.collaboration-inquiry"));
   assert.equal(shared.subject, vi ? "KhaiBuilds — Đề xuất hợp tác tên miền" : "KhaiBuilds — Domain collaboration proposal");
-  assert.match(shared.body, vi ? /Tên miền tôi quan tâm.*\nMục đích sử dụng/ : /Domain name.*\nIntended use/);
-  assert.doesNotMatch(shared.body, /Collaboration/i);
+  assert.equal(shared.body, vi
+    ? "Chào Khải,\n\nTên miền tôi quan tâm…\nMục đích sử dụng…\nĐề xuất của tôi…"
+    : "Hi Khai,\n\nDomain name…\nIntended use…\nMy proposal…");
 
   const cards = all(sale, "article.sale-card");
   assert.equal(cards.length, 16);
@@ -81,10 +92,19 @@ for (const vi of [false, true]) {
   const extra = html.replace(/(<section\b[^>]*aria-labelledby="collaboration-title"[^>]*>)/,
     '$1<p class="domain-status">Everyday people</p>');
   assert.throws(() => check(extra, vi), /Unexpected collaboration detail/);
+  const summary = vi ? "Ký ức, địa phương và ý tưởng cộng đồng gắn với Cây Dương."
+    : "Local history, places and community ideas connected to Cây Dương.";
+  const plain = html.replace(/<h3\b[^>]*id="collaboration-title"[^>]*>[^<]*<\/h3>/, "$&<p>" + summary + "</p>");
+  const nested = html.replace(/<a\b[^>]*class="domain-action collaboration-inquiry"[^>]*>/, "$&<span>Extra</span>");
+  const bare = html.replace(/<ul\b[^>]*class="collaboration-names"[^>]*>/, "$&Extra");
+  for (const altered of [plain, nested, bare]) {
+    assert.notEqual(altered, html);
+    assert.throws(() => check(altered, vi), /Unexpected collaboration text/);
+  }
   const replaced = html.replace(/(<a\b[^>]*class="domain-action[^"]*"[^>]*href=")mailto:[^"]+"/g, '$1/contact/"');
   assert.equal((replaced.match(/class="domain-action[^"]*"[^>]*href="\/contact\/"/g) || []).length, 17);
   assert.throws(() => check(replaced, vi), /Expected a domain mailto link/);
   const missingOne = html.replace(/(<a\b[^>]*class="domain-action"[^>]*href=")mailto:[^"]+"/, '$1/contact/"');
   assert.throws(() => check(missingOne, vi), /Expected a domain mailto link/);
 }
-console.log("PASS · Domain catalogue, 34 localized email actions and 6 negative controls.");
+console.log("PASS · Domain catalogue, 34 localized email actions and 12 negative controls.");

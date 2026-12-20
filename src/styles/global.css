@@ -55,9 +55,10 @@ button:disabled { cursor:default; opacity:.58 }
   display:flex; align-items:center;
 }
 .site-header { position:relative; z-index:10; border-bottom:1px solid var(--line-soft) }
-.header-inner { min-height:88px; justify-content:space-between; gap:25px }
+.header-inner { min-height:88px; justify-content:space-between; flex-wrap:wrap; gap:8px 25px }
 .brand { flex:none; min-height:44px; font-size:1.55rem; font-weight:800; letter-spacing:-.055em; gap:10px }
-.desktop-nav { gap:clamp(20px,2.6vw,42px); margin-left:auto }
+.desktop-nav { gap:clamp(20px,2.6vw,42px); margin-left:auto; flex-wrap:wrap }
+.desktop-nav a,.action-button { white-space:nowrap }
 .desktop-nav a,.lang-links a,footer a,.mobile-links a,.lang-hint a {
   display:inline-flex; align-items:center; min-width:44px; min-height:44px; font-size:.94rem; font-weight:650;
 }
@@ -132,6 +133,7 @@ h3 { font-size:clamp(1.14rem,1.57vw,1.36rem); letter-spacing:-.035em; line-heigh
 .address:hover { color:var(--accent) }
 .editor label { font-weight:750 }
 #list-limit { font-size:.96rem; margin-bottom:0 }
+#reset-note { font-size:.9rem; margin:8px 0 0 }
 #list-error { margin-top:8px; font-weight:650; color:#952e17 }
 #source-list[aria-invalid="true"] { border-color:#952e17 }
 #copy-list:disabled { background:#50655f; opacity:1 }
@@ -163,8 +165,10 @@ footer a { font-size:.9rem }
   .service:nth-child(even) { padding-right:0; padding-left:26px }
   .service h3 { margin-top:12px }
 }
-@media(max-width:55em) {
-  .header-inner { flex-wrap:wrap; row-gap:0 }
+/* A browser's minimum text size can widen glyphs without changing the em breakpoint.
+   Reserve room for full labels or switch to the compact navigation. */
+@media(max-width:55em), (max-width:110ch) {
+  .header-inner { row-gap:0 }
   .header-actions { margin-left:auto }
   .desktop-nav { display:none }
   .mobile-nav { display:block }
@@ -177,9 +181,11 @@ footer a { font-size:.9rem }
   .mobile-links a:hover { background:#e6eee3 }
   .mobile-links .mobile-sublink { color:var(--accent); padding-left:22px; font-size:.92rem }
   .mobile-sublink-first,.mobile-contact { border-top:1px solid var(--line) }
+  .lang-links { border:none; padding:0 }
+}
+@media(max-width:55em) {
   .steps { grid-template-columns:1fr }
   footer nav { margin:0 }
-  .lang-links { border:none; padding:0 }
 }
 @media(max-width:46.25em) {
   .container { width:90% }

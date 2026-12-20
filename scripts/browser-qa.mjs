@@ -8,7 +8,7 @@ const origin = "https://khaibuilds.test";
 const policy = readFileSync("dist/_headers", "utf8").match(/Content-Security-Policy: (.*)/)?.[1];
 assert(policy);
 const headers = { "Content-Security-Policy": policy };
-let layouts = 0, comparisons = 0, pastes = 0;
+let layouts = 0, comparisons = 0, pastes = 0, histories = 0, headersChecked = 0;
 
 /** @param {Page} page @param {string} label */
 async function checkLayout(page, label) {
@@ -78,6 +78,77 @@ async function checkMenu(page, prefix) {
   assert(await button.evaluate(el => document.activeElement === el && !el.closest("details")?.open));
 }
 
+/** @param {Page} page @param {string} prefix @param {string} settings */
+async function checkWideHeader(page, prefix, settings) {
+  for (const width of [880, 881, 915, 932, 1024, 1280]) {
+    await page.setViewportSize({ width, height: width === 932 ? 430 : 360 });
+    const label = [settings, width, prefix].join(" ");
+    await checkLayout(page, label);
+    const metrics = await page.locator("header").evaluate(header => {
+      const contact = header.querySelector(".action-button");
+      if (!contact?.firstChild) return null;
+      const label = document.createRange();
+      label.selectNodeContents(contact.firstChild);
+      const rect = contact.getBoundingClientRect();
+      const target = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+      return { lines: label.getClientRects().length, height: header.clientHeight,
+        accessible: rect.height >= 44 && contact.contains(target) && contact.scrollWidth <= contact.clientWidth + 1 };
+    });
+    assert(metrics?.accessible && metrics.lines === 1 && metrics.height <= 120,
+      label + " " + JSON.stringify(metrics));
+    if (width === 932) await checkMenu(page, prefix);
+    headersChecked++;
+  }
+}
+
+/** @param {Page} page */
+async function checkResetHistory(page) {
+  const source = page.locator("#source-list"), result = page.locator("#clean-list");
+  const copy = page.locator("#copy-list"), reset = page.locator("#reset-list");
+  const sample = await source.inputValue(), cleanSample = await result.inputValue();
+  const item = "My note\nY\nY", next = "Project B\nNew client";
+  const overflow = "x".repeat(19997) + "\nEND";
+  /** @param {string} value */
+  async function paste(value) {
+    await page.evaluate(text => navigator.clipboard.writeText(text), value);
+    await source.press("Control+a");
+    await source.press("Control+v");
+    assert.equal(await source.inputValue(), value);
+  }
+  /** @param {string} expected */
+  async function copied(expected) {
+    await page.evaluate(() => navigator.clipboard.writeText("untouched"));
+    await copy.tap();
+    await page.waitForFunction(() => /Đã chép|Result copied/.test(document.querySelector("#list-status")?.textContent ?? ""));
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+  }
+  for (const edits of [[item], [item, next], [overflow]]) {
+    for (const edit of edits) await paste(edit);
+    assert.equal(await copy.isDisabled(), edits.includes(overflow));
+    await reset.tap();
+    assert.equal(await source.count(), 1);
+    assert(await source.evaluate(el => document.activeElement === el &&
+      el instanceof HTMLTextAreaElement && el.selectionStart === el.selectionEnd && el.labels?.length === 1));
+    for (const key of ["Control+z", "Control+Shift+z", "Control+z"]) {
+      await page.keyboard.press(key);
+      assert.equal(await source.inputValue(), sample, "History crossed the reset boundary");
+      assert.equal(await result.inputValue(), cleanSample);
+      assert.equal(await source.getAttribute("aria-invalid"), "false");
+      assert(await copy.isEnabled() && await page.locator("#list-error").isHidden());
+    }
+    await copied(cleanSample);
+    // History must still work normally for new edits after a reset.
+    await paste(item);
+    await source.press("Control+z");
+    assert.equal(await source.inputValue(), sample);
+    await source.press("Control+Shift+z");
+    assert.equal(await source.inputValue(), item);
+    await copied("My note\nY");
+    await reset.tap();
+    histories++;
+  }
+}
+
 /** @param {Page} page @param {boolean} vi */
 async function checkCleaner(page, vi) {
   const source = page.locator("#source-list"), result = page.locator("#clean-list");
@@ -121,7 +192,8 @@ async function checkCleaner(page, vi) {
 }
 
 for (const settings of ["defaultFontSize=16", "defaultFontSize=20", "defaultFontSize=24", "defaultFontSize=32",
-                        "minimumFontSize=12", "minimumFontSize=16"]) {
+                        "minimumFontSize=12", "minimumFontSize=16", "minimumFontSize=20",
+                        "minimumFontSize=24", "minimumFontSize=32"]) {
   const browser = await chromium.launch({
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }),
     args: ["--blink-settings=" + settings]
@@ -134,7 +206,7 @@ for (const settings of ["defaultFontSize=16", "defaultFontSize=20", "defaultFont
       .map(el => el && parseFloat(getComputedStyle(el).fontSize)));
     await probe.close();
     const size = Number(settings.split("=")[1]);
-    assert.deepEqual(fonts, settings.startsWith("minimum") ? [16, size] : [size, 1], settings);
+    assert.deepEqual(fonts, settings.startsWith("minimum") ? [Math.max(16, size), size] : [size, 1], settings);
     for (const prefix of ["/", "/vi/"]) {
       const vi = prefix === "/vi/";
       const page = await browser.newPage({ locale: vi ? "vi-VN" : "en-US", isMobile: true, hasTouch: true,
@@ -151,7 +223,12 @@ for (const settings of ["defaultFontSize=16", "defaultFontSize=20", "defaultFont
         const path = "dist" + url.pathname + (url.pathname.endsWith("/") ? "index.html" : "");
         return route.fulfill({ path, headers });
       });
-      const sizes = settings.startsWith("minimum") ? [[320,568],[390,844]] :
+      const wideOnly = settings.startsWith("minimum") && size >= 20;
+      if (wideOnly || settings === "defaultFontSize=16") {
+        await page.goto(origin + prefix);
+        await checkWideHeader(page, prefix, settings);
+      }
+      const sizes = wideOnly ? [] : settings.startsWith("minimum") ? [[320,568],[390,844]] :
         [[320,568],[390,844],[568,320],[915,412]];
       for (const [width, height] of sizes) {
         await page.setViewportSize({ width, height });
@@ -162,6 +239,7 @@ for (const settings of ["defaultFontSize=16", "defaultFontSize=20", "defaultFont
           if (!slug) await checkMenu(page, prefix);
           if (slug !== "domains/") await checkComparison(page, label);
           if (settings === "defaultFontSize=16" && width === 390 && slug === "projects/") {
+            await checkResetHistory(page);
             await checkCleaner(page, vi);
           }
         }
@@ -174,4 +252,5 @@ for (const settings of ["defaultFontSize=16", "defaultFontSize=20", "defaultFont
     await browser.close();
   }
 }
-console.log("PASS · " + layouts + " layouts, " + comparisons + " comparisons and " + pastes + " paste tests.");
+console.log("PASS · " + layouts + " layouts (including " + headersChecked + " wide headers), " +
+  comparisons + " comparisons, " + pastes + " paste tests and " + histories + " reset histories.");

@@ -26,9 +26,11 @@ const sample = vi ? "Cà phê\nTrà sen\nCà phê\n\nNước dừa" : "Coffee\nL
     </div>
     <div class="actions">
       <button type="button" class="button" id="copy-list">{vi ? "Chép kết quả" : "Copy result"}</button>
-      <button type="button" class="text-link" id="reset-list">{vi ? "Dùng lại mẫu" : "Reset sample"}</button>
+      <button type="button" class="text-link" id="reset-list" aria-describedby="reset-note">{vi ? "Dùng lại mẫu" : "Reset sample"}</button>
       <span role="status" id="list-status"></span>
     </div>
+    <p id="reset-note">{vi ? "Dùng lại mẫu sẽ thay danh sách và xóa lịch sử hoàn tác."
+      : "Resetting replaces your list and clears its undo history."}</p>
   </div>
   <noscript><p>{vi ? "Bật JavaScript để thử lọc danh sách. Ví dụ, ba dòng Cà phê, Trà sen, Cà phê còn hai dòng Cà phê, Trà sen." : "Enable JavaScript to edit the sample. Coffee, Lotus tea and Coffee on separate lines become Coffee and Lotus tea."}</p></noscript>
 </section>
