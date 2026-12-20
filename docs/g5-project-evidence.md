@@ -1,42 +1,25 @@
-# Selected Project Evidence — Public Summary
+# Demonstrations on KhaiBuilds
 
-**Updated:** 2026-11-06  
-**Scope:** Public attribution and evidence boundaries. This is not a live monitoring report or a security attestation.
+The current examples at `/projects/` and `/vi/projects/` are made for this site. Earlier portfolio selections have been retired. These examples illustrate implementation choices and carry no customer endorsement.
 
-## Publication rules
+## Line cleaner
 
-- All three showcased projects are **self-developed**, not paid client commissions.
-- A public demo does not imply public source code, passed browser QA, security certification, or verified business results.
-- No internal repository paths, deployment IDs, account IDs, or infrastructure secrets are included in this public summary.
+Enter two identical lines separated by a blank line. The result should contain one line. Surrounding spaces are trimmed. A different letter case should remain distinct. Reset restores the localized sample.
 
-## 9×9 Tools
+Paste a list containing more than 20,000 Unicode code points. The entire input should stay editable, the warning should appear and the previous result should be cleared. Copy must stay disabled until the list is within the limit and contains at least one nonblank entry. Test pasting over a selection as well as replacing the whole list.
 
-**Public demo:** https://tools.9x9.vn/
+Replace the sample once, twice and with an over-limit list. After each scenario, reset and use Undo and Redo. Only the original sample should remain. Check the actual clipboard after copying. Paste a new list, undo and redo that edit, then check the clipboard again. Run in English and Vietnamese.
 
-A collection of practical browser utilities for text, date, QR, and other everyday tasks. It demonstrates front-end utility workflows. The source code is not linked publicly from this portfolio.
+## Mobile layout fix
 
-**Not claimed:** Complete device coverage, live uptime, or open-source availability.
+On the home and examples pages, choose Before. The skill labels overflow a single row inside the phone. Choose After to see all four labels wrap onto as many rows as necessary. The displayed CSS and the flex layout use the same radio selection. Test with arrow keys and touch, with and without JavaScript. Only the skill list should clip in the Before state. The page itself should never scroll sideways.
 
-## KhaiBuilds Website
+## Navigation and domain catalog
 
-**Public demo:** https://khaibuilds.com/  
-**Source code:** https://github.com/khaibuilds/khaibuilds-web  
-**Case study:** [Implementation and repeatable verification](khaibuilds-web-case-study.md)
+Check the landscape header at 880, 881, 915, 932, 1024 and 1280 CSS pixels with a browser minimum font size up to 32 px. Keep the contact label on one line and reachable by touch.
 
-A bilingual Astro/TypeScript static portfolio with a documented build and CI process.
+The domain collaboration group displays its heading, count, six names and one email action. The tests reject extra text even without CSS classes. They also check the localized proposal draft and each of the 16 individual inquiries per language.
 
-**Not claimed:** A paid client commission, conversion outcomes, or a completed production browser QA for this proposed change.
+## Publication boundary
 
-## 9×9 LINK
-
-**Public demo:** https://link.9x9.vn/
-
-A shareable personal link-page product with Google sign-in and account-managed pages. The source remains private.
-
-**Not claimed:** Verified user metrics, security certification, or public source access.
-
-## Verification boundaries
-
-A historical deployment review was performed during the G5 work, but it does not verify current production. Before public release, verify each demo, EN/VI wording, safe links, mobile/desktop usability, and approved-source-to-production equivalence separately.
-
-**Git history limitation:** Removing identifying information from the *current version* of this file does **not** erase older public Git commits. Any historical exposure requires a separate review; this change must not be described as historical removal.
+Keep demonstrations local. Avoid names, links, logos or outcomes from unrelated projects. Test public routes, social metadata and static output together. No private inputs are required.

@@ -1,0 +1,44 @@
+---
+import type { Locale } from "../lib/copy";
+import LayoutDemo from "./LayoutDemo.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const vi = locale === "vi";
+const limit = 20_000;
+const maxText = limit.toLocaleString(vi ? "vi-VN" : "en-US");
+const sample = vi ? "Cà phê\nTrà sen\nCà phê\n\nNước dừa" : "Coffee\nLotus tea\nCoffee\n\nCoconut water";
+---
+<section class="example" aria-labelledby="list-title">
+  <h2 id="list-title">{vi ? "Lọc dòng trùng" : "Remove duplicate lines"}</h2>
+  <p>{vi ? "Mỗi dòng là một mục. Công cụ bỏ dòng trống và khoảng trắng hai đầu, giữ lần xuất hiện đầu tiên và phân biệt chữ hoa, chữ thường. Dữ liệu chỉ được xử lý trong thẻ này."
+    : "Enter one item per line. This tool trims spaces, skips blank lines and keeps the first occurrence of each item. It respects case and runs entirely in this tab."}</p>
+  <div id="cleaner" hidden>
+    <p id="list-limit">{vi ? `Tối đa ${maxText} ký tự mỗi lần lọc.` : `Up to ${maxText} characters per list.`}</p>
+    <div class="editor">
+      <div>
+        <label for="source-list">{vi ? "Danh sách gốc" : "Original list"}</label>
+        <textarea id="source-list" rows="5" data-limit={limit} aria-describedby="list-limit" aria-errormessage="list-error" autocomplete="off" spellcheck="false">{sample}</textarea>
+        <div id="list-error" role="alert" hidden>{vi
+          ? `Danh sách vượt quá ${maxText} ký tự. Nội dung vẫn còn nguyên. Hãy chia nhỏ danh sách để lọc.`
+          : `This list exceeds ${maxText} characters. Your input is intact. Split it into smaller lists to continue.`}</div>
+      </div>
+      <label>{vi ? "Kết quả" : "Clean list"}<textarea id="clean-list" rows="5" readonly spellcheck="false"></textarea></label>
+    </div>
+    <div class="actions">
+      <button type="button" class="button" id="copy-list">{vi ? "Chép kết quả" : "Copy result"}</button>
+      <button type="button" class="text-link" id="reset-list" aria-describedby="reset-note">{vi ? "Dùng lại mẫu" : "Reset sample"}</button>
+      <span role="status" id="list-status"></span>
+    </div>
+    <p id="reset-note">{vi ? "Dùng lại mẫu sẽ thay danh sách và xóa lịch sử hoàn tác."
+      : "Resetting replaces your list and clears its undo history."}</p>
+  </div>
+  <noscript><p>{vi ? "Bật JavaScript để thử lọc danh sách. Ví dụ, ba dòng Cà phê, Trà sen, Cà phê còn hai dòng Cà phê, Trà sen." : "Enable JavaScript to edit the sample. Coffee, Lotus tea and Coffee on separate lines become Coffee and Lotus tea."}</p></noscript>
+</section>
+<section class="example split" aria-labelledby="preview-title">
+  <div>
+    <h2 id="preview-title">{vi ? "Sửa lỗi mất chữ trên điện thoại" : "Fixing clipped text on mobile"}</h2>
+    <p>{vi ? "Chọn “Trước khi sửa”. Các nhãn kỹ năng nằm trên một hàng nên những nhãn ở cuối bị cắt mất." : "Choose “Before”. The skills sit on a single line, so the last labels get cut off."}</p>
+    <p>{vi ? "Chọn “Sau khi sửa”. Tôi đổi " : "Choose “After”. I changed "}<code lang="en">flex-wrap</code>{vi ? " từ " : " from "}<code lang="en">nowrap</code>{vi ? " sang " : " to "}<code lang="en">wrap</code>{vi ? " để các nhãn tự xuống dòng khi thiếu chỗ. Cả bốn kỹ năng đều đọc được." : " so the labels move to the next line when space runs out. All four skills stay readable."}</p>
+  </div>
+  <LayoutDemo locale={locale} />
+</section>

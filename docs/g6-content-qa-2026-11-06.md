@@ -9,13 +9,13 @@
 ## Scope of this change
 
 1. **About EN/VI:** replace the misleading claim that published self-developed projects are merely "work in progress or practice." The wording now distinguishes published self-developed work from **paid client commissions** and does not invent clients or outcomes.
-2. **Work EN/VI:** add two concise, factual implementation highlights per published project (9×9 Tools, KhaiBuilds Website, 9×9 LINK). Display these on the full Work pages, not on Home. Public product links and the *public* KhaiBuilds source repo remain unchanged; no private 9×9 repo links are disclosed.
+2. **Work EN/VI:** add two concise, factual implementation highlights per published project. Display these on the full Work pages, not on Home. Public product links and the *public* KhaiBuilds source repo remain unchanged; no private repo links are disclosed.
 3. **Services EN/VI:** label conditional services separately (S1/S2; "Selective service / Dịch vụ có chọn lọc"). Align the Vietnamese personal-website exclusions with the English constraints on design references and revision limits.
 4. **Automated QA:** extend the existing G5/G6 build artifact verifier to check Work evidence, About positioning, separated service indexes, and aligned personal-site exclusions, on top of the existing 28-page bilingual route/link/SEO/legal checks.
 
 ## Evidence boundaries
 
-- G5 project evidence is recorded in `docs/g5-project-evidence.md`. It supports deployment and described implementation, **not** every external project's full functional QA, user metrics, customer outcomes or guaranteed uptime.
+- The original G5 evidence is available in Git history. It supports deployment and described implementation, **not** every external project's full functional QA, user metrics, customer outcomes or guaranteed uptime.
 - "Deployed" is a publication state. It is not a promise that every interaction has been independently tested.
 - Privacy and Terms remain **draft** and `noindex`, per previously accepted G5 release conditions. Owner factual/legal review has **not** been completed in G6. Do not remove draft labels or imply legal sign-off.
 - No new services, testimonials, pricing promises, private code disclosures, DNS settings or emails are introduced.

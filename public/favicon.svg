@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
-  <title id="title">KhaiBuilds</title>
-  <rect width="64" height="64" rx="18" fill="#0B1220"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="750" letter-spacing="-3" fill="#FFFFFF">K</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="10" fill="#112f28"/>
+  <path fill="#fffaf0" d="M9 8h6v12L26 8h8L23 20l11 12h-8l-7-8-4 4v4H9z"/>
+  <circle cx="29.5" cy="10.5" r="5" fill="#ff692d" stroke="#112f28" stroke-width="2"/>
 </svg>

@@ -5,37 +5,32 @@
 export const CONTACT_EMAIL = "hi@khaibuilds.com" as const;
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}` as const;
 
-export function inquiryMailto(kind: "general" | "website" | "android" | "domain" | "bugfix" | "javascript" | "maintenance", locale: "en" | "vi"): string {
-  const subjects = {
-    en: {
-      general: "KhaiBuilds — Web task inquiry",
-      bugfix: "KhaiBuilds — Website bug fix inquiry",
-      javascript: "KhaiBuilds — Small JavaScript tool inquiry",
-      maintenance: "KhaiBuilds — Static site maintenance inquiry",
-      website: "KhaiBuilds — Simple personal website inquiry",
-      android: "KhaiBuilds — Small Android utility inquiry",
-      domain: "KhaiBuilds — Domain inquiry"
-    },
-    vi: {
-      general: "KhaiBuilds — Yêu cầu công việc web",
-      bugfix: "KhaiBuilds — Yêu cầu sửa lỗi website",
-      javascript: "KhaiBuilds — Yêu cầu tiện ích JavaScript nhỏ",
-      maintenance: "KhaiBuilds — Yêu cầu bảo trì website tĩnh",
-      website: "KhaiBuilds — Yêu cầu website cá nhân",
-      android: "KhaiBuilds — Yêu cầu tiện ích Android nhỏ",
-      domain: "KhaiBuilds — Trao đổi tên miền"
-    }
-  } as const;
-  return `${CONTACT_MAILTO}?subject=${encodeURIComponent(subjects[locale][kind])}`;
+function draftLink(topic: string, body: string): string {
+  const subject = "KhaiBuilds — " + topic;
+  return `${CONTACT_MAILTO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-/** Generates an editable email draft for a specific domain opportunity. */
-export function domainInquiryMailto(domain: string, kind: "collaboration" | "leasing-or-transfer", locale: "en" | "vi"): string {
-  const subject = locale === "vi"
-    ? `KhaiBuilds — ${kind === "collaboration" ? "Hợp tác khai thác" : "Cho thuê hoặc chuyển nhượng"} — ${domain}`
-    : `KhaiBuilds — ${kind === "collaboration" ? "Collaboration" : "Lease or Transfer"} — ${domain}`;
+export function inquiryMailto(topic: string, locale: "en" | "vi"): string {
+  const draft = locale === "vi"
+    ? "Chào Khải,\n\nViệc tôi cần hỗ trợ là …\nKết quả mong muốn …\nĐường dẫn công khai hoặc ví dụ …\nThời hạn dự kiến …"
+    : "Hi Khai,\n\nI need help with …\nExpected result …\nPublic link or example …\nPreferred timing …";
+  return draftLink(topic, draft);
+}
+
+/** A shared action never assumes which name the visitor has in mind. */
+export function domainRequest(locale: "en" | "vi", kind: "collaboration" | "general"): string {
+  const collaboration = kind === "collaboration";
+  return locale === "vi"
+    ? draftLink(collaboration ? "Đề xuất hợp tác tên miền" : "Trao đổi về tên miền",
+        "Chào Khải,\n\nTên miền tôi quan tâm…\nMục đích sử dụng…\nĐề xuất của tôi…")
+    : draftLink(collaboration ? "Domain collaboration proposal" : "Domain inquiry",
+        "Hi Khai,\n\nDomain name…\nIntended use…\nMy proposal…");
+}
+
+export function leaseOrTransferMailto(domain: string, locale: "en" | "vi"): string {
+  const topic = locale === "vi" ? "Cho thuê hoặc chuyển nhượng" : "Lease or Transfer";
   const body = locale === "vi"
     ? `Xin chào KhaiBuilds,\n\nTôi muốn trao đổi về ${domain}.\n\nĐề xuất của tôi:\n\n`
     : `Hello KhaiBuilds,\n\nI'd like to inquire about ${domain}.\n\nMy proposal:\n\n`;
-  return `${CONTACT_MAILTO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return draftLink(`${topic} — ${domain}`, body);
 }

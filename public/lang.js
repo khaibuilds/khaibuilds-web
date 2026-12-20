@@ -38,6 +38,9 @@
   /** @type {HTMLDetailsElement | null} */
   const mobileNav = document.querySelector("details.mobile-nav");
   if (mobileNav) {
+    document.addEventListener("focusin", (event) => {
+      if (event.target instanceof Node && !mobileNav.contains(event.target)) mobileNav.open = false;
+    });
     document.addEventListener("pointerdown", (event) => {
       if (mobileNav.open && event.target instanceof Node && !mobileNav.contains(event.target)) {
         mobileNav.open = false;
@@ -51,7 +54,74 @@
     });
   }
 
+  const cleaner = document.getElementById("cleaner");
+  if (cleaner) {
+    const initialSource = document.getElementById("source-list");
+    const result = document.getElementById("clean-list");
+    const copy = document.getElementById("copy-list");
+    const status = document.getElementById("list-status");
+    const error = document.getElementById("list-error");
+    const vi = currentLang === "vi";
+    if (initialSource instanceof HTMLTextAreaElement && result instanceof HTMLTextAreaElement &&
+        copy instanceof HTMLButtonElement && status && error) {
+      let source = initialSource;
+      let revision = 0;
+      // Native maxlength truncates pasted data before the input handler can inspect it.
+      const limit = Number(source.dataset.limit);
+      const refresh = () => {
+        revision++;
+        const text = source.value;
+        // Count Unicode code points. Only expand strings near the boundary.
+        const tooLong = text.length > 2 * limit || (text.length > limit && [...text].length > limit);
+        error.hidden = !tooLong;
+        source.setAttribute("aria-invalid", String(tooLong));
+        if (tooLong) {
+          result.value = "";
+          copy.disabled = true;
+          status.textContent = "";
+          return;
+        }
+        const items = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        const unique = [...new Set(items)];
+        result.value = unique.join("\n");
+        copy.disabled = !unique.length;
+        status.textContent = vi ? unique.length + " dòng sau khi lọc" : unique.length + (unique.length === 1 ? " unique line" : " unique lines");
+      };
+      cleaner.addEventListener("input", event => {
+        if (event.target === source) refresh();
+      });
+      cleaner.querySelector("#reset-list")?.addEventListener("click", () => {
+        // Assigning .value alone lets native Undo replay old edits against the sample.
+        // A fresh editing host starts a new history without trapping Undo or Redo.
+        const fresh = source.cloneNode(true);
+        if (!(fresh instanceof HTMLTextAreaElement)) return;
+        fresh.value = fresh.defaultValue;
+        source.replaceWith(fresh);
+        source = fresh;
+        refresh();
+        source.focus();
+      });
+      copy.addEventListener("click", async () => {
+        const value = result.value;
+        if (!value || !error.hidden) return;
+        const copiedRevision = revision;
+        try {
+          await navigator.clipboard.writeText(value);
+          if (revision === copiedRevision) status.textContent = vi ? "Đã chép kết quả." : "Result copied.";
+        } catch {
+          if (revision !== copiedRevision) return;
+          result.focus();
+          result.select();
+          status.textContent = vi ? "Hãy sao chép phần đã chọn." : "Copy the selected text manually.";
+        }
+      });
+      refresh();
+      cleaner.hidden = false;
+    }
+  }
+
   document.querySelectorAll("[data-copy-email]").forEach((button) => {
+    button.removeAttribute("hidden");
     button.addEventListener("click", async () => {
       const status = button.closest(".contact-panel")?.querySelector("[data-copy-status]");
       // Literal is assembled in local JS so Cloudflare HTML email obfuscation cannot alter it.

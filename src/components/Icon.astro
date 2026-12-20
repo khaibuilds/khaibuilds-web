@@ -1,0 +1,15 @@
+---
+interface Props { name: string }
+const paths: Record<string, string> = {
+  "website-bug-fixes": "M4 19V6a2 2 0 012-2h20a2 2 0 012 2v9M4 10h24M8 7h.1M11 7h.1M4 24l6-6m-6 0 6 6m6-4 4 4 8-9",
+  "javascript-tools": "m10 9-7 7 7 7m12-14 7 7-7 7M19 5l-6 22",
+  "static-site-maintenance": "M15 6H6a2 2 0 00-2 2v18a2 2 0 002 2h18a2 2 0 002-2v-9M13 15 24 4a3 3 0 014 4L17 19l-6 2 2-6Zm8-8 4 4",
+  "website-qa": "M23 14a10 10 0 11-20 0 10 10 0 0120 0Zm-3 7 8 8M8 14l3 3 6-6",
+  arrow: "M5 16h22M17 6l10 10-10 10",
+  outward: "M6 26 26 6M7 6h19v19",
+  mail: "M4 6h24a1 1 0 011 1v18a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1ZM4 8l12 10L28 8"
+};
+---
+<svg class="icon" viewBox="0 0 32 32" height="24" width="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <path d={paths[Astro.props.name]} />
+</svg>

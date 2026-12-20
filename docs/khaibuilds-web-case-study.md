@@ -1,45 +1,19 @@
-# Case Study — KhaiBuilds Portfolio Website
+# Building a bilingual freelance website
 
-**Project:** Self-developed portfolio (not a paid client commission)  
-**Demo:** https://khaibuilds.com/  
-**Public source:** https://github.com/khaibuilds/khaibuilds-web
+The goal is to explain a service in two languages and let visitors try a small example before contacting Khai Bui.
 
-## Problem
+## Design choices
 
-Present technical work in English and Vietnamese without adding unnecessary server-side complexity. The site must keep project claims accurate, offer clear contact paths, support mobile layouts, and make code changes independently reviewable.
+- Astro generates a static page per route. Each language switch preserves the page, with English as the default. An optional suggestion uses the browser language without forcing a redirect.
+- Service pages describe the deliverable and exclusions. Domain inquiries have a separate catalogue. The retired mobile app paths forward to the matching service catalogue.
+- Each example runs inside the page. The list cleaner writes text into a read-only field. The mobile example switches the CSS flex wrapping of the skill list and updates the highlighted line of code.
+- Navigation, email links and the CSS comparison work without JavaScript. The copy button, line cleaner and language suggestion appear only when their scripts are available.
+- The contact links open an editable draft in the visitor’s mail application. The site has no submission endpoint.
 
-## Solution and trade-offs
+## Checks
 
-- **Astro and TypeScript:** A mostly static site, with English at `/` and Vietnamese at `/vi/`.
-- **Organized source:** Routes in `src/pages/`, shared layouts/styles, and project data in `src/data/projects.ts`.
-- **Attribution gate:** Selected work is labeled as self-developed. Only intentionally public source is linked.
-- **Static-first architecture:** Avoids maintaining a backend merely to serve a portfolio.
-- **Reviewable delivery:** Feature branches, pull requests, automated checks, and separate release approval.
+Run the commands in the [README](../README.md). The static test checks public routes, local links, metadata, language pairs, contact destinations, external links, the sitemap and legacy redirects. The [workflow](../.github/workflows/ci.yml) also runs a pinned static verifier, the public-history check and the domain inventory checks.
 
-## Repeatable checks
+Manrope is limited to the Latin, extended Latin and Vietnamese subsets. All font files are served from this site. The SVGO dependency pins css-what 8.1.0 pending an upstream update. Check CSS selector handling when changing that override.
 
-Requires Node.js **22.12+**. After checkout:
-
-```sh
-npm ci
-npm run check
-npm run build
-node scripts/g5-qa.mjs
-```
-
-The [GitHub Actions workflow](../.github/workflows/ci.yml) also performs dependency auditing, a clean-source/history gate, a pinned 9×9 Foundation static verifier, and assertions on bilingual routes, navigation, attribution, metadata, and static security markers.
-
-## Acceptance evidence
-
-| Requirement | Where to verify | Limitation |
-| --- | --- | --- |
-| EN and VI pages | `src/pages/`, generated `dist/`, CI route checks | Does not prove translation quality |
-| Correct project attribution | `src/data/projects.ts` and CI project checks | Does not establish paid client experience |
-| Static SEO and safe links | `scripts/g5-qa.mjs` and workflow assertions | Does not prove live rankings or full accessibility |
-| Reproducible build | `npm ci`, `npm run check`, `npm run build` | Does not prove Cloudflare production is current |
-
-## Honest verification status
-
-This case study documents **available checks**, not the result of a check that has not run. Review the CI outcome attached to the specific pull request. CI passing does **not** establish browser-level QA, third-party security review, user satisfaction, or a production deployment.
-
-Before release, manually verify representative mobile and desktop browsers, external links, and production-to-approved-commit mapping. No invented screenshots, performance metrics, testimonials, or client results are presented.
+Before release, verify the exact commit in the preview. Exercise both languages, menu focus, clipboard denial, manual contact, the interactive examples and narrow screens. Check the deployment separately after approval. Browser checks cannot confirm that mail reaches an inbox.
