@@ -176,7 +176,8 @@ footer a { font-size:.9rem }
   .mobile-nav summary::-webkit-details-marker { display:none }
   .mobile-nav summary span { display:flex }
   .mobile-nav[open] summary { border-radius:9px; background:#e3ece1 }
-  .mobile-links { position:absolute; right:4.5%; top:100%; width:min(91%,390px); max-height:calc(100dvh - 100% - 10px); overflow-y:auto; padding:12px; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 14px 36px #112f281c }
+  /* Keep gestures at either menu edge from scrolling the document. */
+  .mobile-links { overscroll-behavior-y:contain; position:absolute; right:4.5%; top:100%; width:min(91%,390px); max-height:calc(100dvh - 100% - 10px); overflow-y:auto; padding:12px; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 14px 36px #112f281c }
   .mobile-links a { padding:7px 12px; flex-shrink:0 }
   .mobile-links a:hover { background:#e6eee3 }
   .mobile-links .mobile-sublink { color:var(--accent); padding-left:22px; font-size:.92rem }

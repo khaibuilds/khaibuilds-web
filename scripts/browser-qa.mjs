@@ -191,9 +191,77 @@ async function checkCleaner(page, vi) {
   assert.equal(await source.inputValue(), sample);
 }
 
+/** @param {Page} page @param {string} prefix */
+async function checkMenuScroll(page, prefix) {
+  const touch = await page.context().newCDPSession(page);
+  const menu = page.locator(".mobile-links");
+  const toggle = page.locator(".mobile-nav summary");
+  // Pause before lifting the finger so the next gesture starts without momentum.
+  /** @param {number} x @param {number} from @param {number} to */
+  async function swipe(x, from, to) {
+    for (let i = 0; i <= 8; i++) {
+      await touch.send("Input.dispatchTouchEvent", {
+        type: i ? "touchMove" : "touchStart",
+        touchPoints: [{ x, y: from + (to - from) * i / 8 }]
+      });
+      await page.waitForTimeout(16);
+    }
+    await page.waitForTimeout(180);
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(150);
+  }
+  try {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto(origin + prefix);
+    await page.evaluate(async () => { await document.fonts.ready; scrollTo(0, 12); });
+    await toggle.tap();
+    const start = await page.evaluate(() => scrollY);
+    assert(start > 0, "Leave room to detect page scrolling at the top");
+    const bounds = await menu.boundingBox();
+    assert(bounds && bounds.height > 120);
+    const x = bounds.x + bounds.width / 2, top = bounds.y + 30, bottom = bounds.y + bounds.height - 30;
+    const checkPage = async () => {
+      assert.equal(await page.evaluate(() => scrollY), start, prefix + " menu scrolled the page");
+      assert(await toggle.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return r.top >= 0 && el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }), "Menu toggle must stay reachable");
+    };
+    const position = () => menu.evaluate(el => el.scrollTop);
+    const max = await menu.evaluate(el => el.scrollHeight - el.clientHeight);
+    assert(max > 0);
+    await swipe(x, top, bottom);
+    await checkPage();
+    assert.equal(await position(), 0);
+    for (let i = 0; i < 8 && await position() < max - 1; i++) {
+      await swipe(x, bottom, top);
+      await checkPage();
+    }
+    assert(await position() >= max - 1, "Menu should scroll internally");
+    await swipe(x, bottom, top);
+    await checkPage();
+    assert(await position() >= max - 1);
+    await toggle.tap();
+    assert(await menu.isHidden());
+    await swipe(x, bottom, top);
+    assert(await page.evaluate(() => scrollY) > start, "Page must scroll after closing");
+    await page.evaluate(() => scrollTo(0, 0));
+    await toggle.tap();
+    await menu.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await swipe(x, bottom, top);
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    await page.locator(".mobile-contact").tap();
+    await page.waitForURL(origin + prefix + "contact/");
+    console.log("PASS · menu scroll boundaries and contact " + prefix);
+  } finally {
+    await touch.detach();
+  }
+}
+
+const menuSettings = "defaultFontSize=32,minimumFontSize=32";
 for (const settings of ["defaultFontSize=16", "defaultFontSize=20", "defaultFontSize=24", "defaultFontSize=32",
                         "minimumFontSize=12", "minimumFontSize=16", "minimumFontSize=20",
-                        "minimumFontSize=24", "minimumFontSize=32"]) {
+                        "minimumFontSize=24", "minimumFontSize=32", menuSettings]) {
   const browser = await chromium.launch({
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }),
     args: ["--blink-settings=" + settings]
@@ -205,8 +273,10 @@ for (const settings of ["defaultFontSize=16", "defaultFontSize=20", "defaultFont
     const fonts = await probe.evaluate(() => [document.documentElement, document.body.firstElementChild]
       .map(el => el && parseFloat(getComputedStyle(el).fontSize)));
     await probe.close();
-    const size = Number(settings.split("=")[1]);
-    assert.deepEqual(fonts, settings.startsWith("minimum") ? [Math.max(16, size), size] : [size, 1], settings);
+    const prefs = new URLSearchParams(settings.replaceAll(",", "&"));
+    const size = Number(prefs.get("minimumFontSize") || 1);
+    const normal = Number(prefs.get("defaultFontSize") || 16);
+    assert.deepEqual(fonts, [Math.max(normal, size), size], settings);
     for (const prefix of ["/", "/vi/"]) {
       const vi = prefix === "/vi/";
       const page = await browser.newPage({ locale: vi ? "vi-VN" : "en-US", isMobile: true, hasTouch: true,
@@ -228,7 +298,7 @@ for (const settings of ["defaultFontSize=16", "defaultFontSize=20", "defaultFont
         await page.goto(origin + prefix);
         await checkWideHeader(page, prefix, settings);
       }
-      const sizes = wideOnly ? [] : settings.startsWith("minimum") ? [[320,568],[390,844]] :
+      const sizes = wideOnly || settings === menuSettings ? [] : settings.startsWith("minimum") ? [[320,568],[390,844]] :
         [[320,568],[390,844],[568,320],[915,412]];
       for (const [width, height] of sizes) {
         await page.setViewportSize({ width, height });
@@ -244,6 +314,7 @@ for (const settings of ["defaultFontSize=16", "defaultFontSize=20", "defaultFont
           }
         }
       }
+      if (settings === menuSettings || settings === "defaultFontSize=16") await checkMenuScroll(page, prefix);
       assert.deepEqual(errors, []);
       await page.context().close();
     }
